@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TJEI 전환기 정의 세계 지도</title>
+<meta name="description" content="전환기 정의(과거사 정리) 기록을 1970–2024년 201개국에 걸쳐 세계지도, 국가 목록, 나라별 기록으로 보여 주는 데이터 아카이브. 연도 슬라이더로 지도를 넘기고 적격 상태·노력 점수·누적 조치·민주주의 기여·물결 가운데 지표를 골라 보며, 나라를 눌러 점수 궤적과 재판·진실위원회·배상·공직 배제 연표를 본다. 흰 바탕의 단정한 지도 사이트로, 세계 자유 지도 같은 국가 평가 아틀라스와 비슷하다. Transitional justice world map and country profiles.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@600;700&display=swap">
+<style>
+/* VOICE   quiet, exact, formal: an atlas of accountability held to a newspaper data desk's standard
+   IDEA    an archive's atlas plate and its register: one map plate, a ledger of countries, a case file per country
+   PICTURE the world plate coloured by the chosen measure, its year slider riding on the histogram of yearly measures
+   COLOUR+TYPE white paper and deep ink; archival blue = effort, terracotta = silence, vermilion = second waves and marks; Noto Serif KR titles, IBM Plex Sans KR text, tabular figures
+   LAYOUT  header, finding, full-width map plate, register, case-file view, method, sources, colophon */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1216);--ink:light-dark(#15181d,#e8ebef);--mute:light-dark(#5a6170,#9ba4b1);--rule:light-dark(#e2e4e8,#272c34);--panel:light-dark(#f4f5f7,#161a20);--act:light-dark(#2c5f9e,#6f9fe0);--sil:light-dark(#c4664a,#de8a6f);--inel:light-dark(#d6d8dc,#363c45);--acc:light-dark(#d23f2a,#ff6b55);--nd:light-dark(#eff0f2,#1b1f25);
+--t0:light-dark(#c4664a,#c8705a);--t1:light-dark(#ecc3b2,#6b463c);--t2:light-dark(#d4e0f1,#25354b);--t3:light-dark(#95b4dd,#365a8c);--t4:light-dark(#4f7fc0,#5c8cd3);--t5:light-dark(#1b4a8b,#a8c8f4);--a0:light-dark(#eceef2,#20252c);--a1:light-dark(#d6e2f2,#22324a);--a2:light-dark(#a9c3e6,#2d4b78);--a3:light-dark(#6f98d2,#3f6aaa);--a4:light-dark(#3d6bb0,#6b98da);--a5:light-dark(#173f7c,#acccf5);
+--l0:light-dark(#edf2ef,#1b2320);--l1:light-dark(#cfe7dc,#1f3a30);--l2:light-dark(#99cfb8,#295b48);--l3:light-dark(#57ab8d,#3a8566);--l4:light-dark(#27846a,#5fb592);--l5:light-dark(#0f5a45,#a2e2c6);--w0:light-dark(#eadfcd,#3b342a);--w1:var(--act);--w2:var(--acc);--w3:light-dark(#8a1d10,#ffb0a3)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans KR",system-ui,sans-serif;overflow-x:clip;font-variant-numeric:tabular-nums;word-break:keep-all;overflow-wrap:break-word}
+h1,h2,h3{font-family:"Noto Serif KR",Georgia,serif;font-weight:700;line-height:1.15;text-wrap:balance;margin:0}
+a{color:inherit}.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}.small{font-size:13px;color:var(--mute)}
+.fig{position:relative;min-height:200px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:72px}
+html.en body [lang=ko],html:not(.en) body [lang=en]{display:none!important}
+.act{--f:var(--act)}.sil{--f:var(--sil)}.inel{--f:var(--inel)}.nd{--f:var(--nd)}.t0{--f:var(--t0)}.t1{--f:var(--t1)}.t2{--f:var(--t2)}.t3{--f:var(--t3)}.t4{--f:var(--t4)}.t5{--f:var(--t5)}.a0{--f:var(--a0)}.a1{--f:var(--a1)}.a2{--f:var(--a2)}.a3{--f:var(--a3)}.a4{--f:var(--a4)}.a5{--f:var(--a5)}.l0{--f:var(--l0)}.l1{--f:var(--l1)}.l2{--f:var(--l2)}.l3{--f:var(--l3)}.l4{--f:var(--l4)}.l5{--f:var(--l5)}.w0{--f:var(--w0)}.w1{--f:var(--w1)}.w2{--f:var(--w2)}.w3{--f:var(--w3)}
+.sw{display:inline-block;width:13px;height:13px;border-radius:3px;vertical-align:-2px;margin-right:6px;background:var(--f)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.btn{font:inherit;font-size:14px;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
+</style>
+<script>try{if(localStorage.getItem('tjei-lang')==='en'){document.documentElement.classList.add('en');document.documentElement.lang='en'}}catch(e){}</script>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="top">
+<style>
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+.top .wrap{display:flex;align-items:center;gap:8px 18px;padding:6px max(5vw,16px);flex-wrap:wrap}
+.brand{display:flex;align-items:baseline;gap:8px;text-decoration:none;min-height:44px;align-items:center}
+.brand b{font:700 18px/1 "Noto Serif KR",serif;letter-spacing:.02em}.brand b::after{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--acc);margin-left:4px;vertical-align:2px}
+.nav{display:flex;gap:2px;overflow-x:auto;flex:1;scrollbar-width:none}
+.nav a{flex:none;text-decoration:none;padding:0 12px;min-height:44px;display:inline-flex;align-items:center;border-radius:8px;font-size:15px;color:var(--mute)}
+.nav a:hover{color:var(--ink);background:var(--panel)}
+.lang{display:flex;border:1px solid var(--rule);border-radius:999px;overflow:hidden}
+.lang button{font:inherit;font-size:14px;border:0;background:none;color:var(--mute);cursor:pointer;min-height:40px;padding:0 14px}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+@media(max-width:900px){.top{position:static}}
+</style>
+<div class="wrap">
+  <a class="brand" href="#map"><b>TJEI</b><span class="small" lang="ko">전환기 정의 아카이브</span><span class="small" lang="en">Transitional Justice Archive</span></a>
+  <nav class="nav" aria-label="Sections">
+    <a href="#map"><span lang="ko">세계 지도</span><span lang="en">World map</span></a>
+    <a href="#countries"><span lang="ko">국가 목록</span><span lang="en">Countries</span></a>
+    <a href="#method"><span lang="ko">측정 방법</span><span lang="en">Methodology</span></a>
+    <a href="#sources"><span lang="ko">자료와 인용</span><span lang="en">Data and citation</span></a>
+  </nav>
+  <div class="lang" role="group" aria-label="언어 / Language"><button id="lk" aria-pressed="true">한국어</button><button id="le" aria-pressed="false">English</button></div>
+</div>
+</header>
+
+<main>
+<section id="map" class="band hero" aria-labelledby="h1">
+<style>
+.hero{padding-top:clamp(20px,2.4vw,30px);padding-bottom:28px}
+.hero h1{font-size:clamp(30px,4.2vw,46px)}
+.lede{font-size:17px;max-width:min(100%,54em);margin:10px 0 0}.lede b{font-weight:600}
+.lnote{margin:6px 0 0;max-width:80ch}
+.find{grid-area:find;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-top:14px;padding-top:12px;border-top:1px solid var(--rule)}
+.find input{font:inherit;font-size:16px;min-height:44px;padding:0 12px;border:1px solid var(--rule);border-radius:10px;background:var(--bg);color:var(--ink);width:min(300px,100%)}
+.plate{margin-top:16px;border-top:2px solid var(--ink);display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"ctl" "desc" "map" "under" "yr" "find"}
+.prow{grid-area:ctl}.descs{grid-area:desc}.mapbox{grid-area:map}.under{grid-area:under}
+.prow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;padding:12px 0 6px}
+.seg{display:flex;flex-wrap:wrap;gap:2px;padding:3px;background:var(--panel);border-radius:10px}
+.seg button,.pill button{font:inherit;border:0;background:none;color:var(--mute);cursor:pointer;min-height:40px;padding:0 13px;border-radius:8px;font-size:15px}
+.seg button[aria-pressed=true]{background:var(--bg);color:var(--ink);font-weight:600;box-shadow:0 1px 3px rgb(0 0 0/.14)}
+.pill{display:flex;flex-wrap:wrap;gap:2px}.pill button{font-size:14px;padding:0 9px}
+.pill button[aria-pressed=true]{color:var(--ink);text-decoration:underline 2px var(--acc);text-underline-offset:6px}
+.ldesc{margin:0 0 4px;font-size:14px;color:var(--mute);max-width:90ch}
+.mapbox{position:relative;min-height:160px}
+#mapsvg{display:block;width:100%;aspect-ratio:1000/440;max-height:min(45vh,500px);margin:0 auto}
+#mapsvg .c{fill:var(--f,var(--nd));stroke:var(--bg);stroke-width:.6;vector-effect:non-scaling-stroke;cursor:pointer;transition:fill .25s}
+#mapsvg circle.c{stroke:var(--ink);stroke-width:.7}
+#mapsvg .c:hover{stroke:var(--ink);stroke-width:1.6}
+#mapsvg .c.split{fill:url(#hp1)}
+#gh path{fill:url(#hp0);pointer-events:none}
+.hp-bg{fill:var(--nd)}.hp-ln{stroke:var(--mute)}.hp0-ln{stroke:var(--bg)}
+.load{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-size:14px}
+.tip{position:absolute;z-index:5;width:max-content;max-width:min(280px,80vw);background:var(--bg);border:1px solid var(--rule);border-radius:10px;box-shadow:0 8px 28px rgb(0 0 0/.18);padding:10px 12px;font-size:14px;line-height:1.45;pointer-events:none}
+.tip.pin{pointer-events:auto}.tip b{display:block;font-size:15px}.tip .v{font-size:22px;font-weight:600;margin-top:2px}
+.tip .small{display:block}.tip a{display:inline-flex;min-height:40px;align-items:center;color:var(--act);font-weight:600;text-decoration:none}
+.under{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 28px;padding:10px 0 4px;border-top:1px solid var(--rule)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;align-items:center}.legend span{white-space:nowrap}.legend em{font-style:normal;color:var(--mute);margin-left:4px}.legend b{font-weight:600;margin-right:4px}
+.sw.hz{background:repeating-linear-gradient(45deg,var(--l3) 0 3px,var(--bg) 3px 5px)}.sw.dv{background:repeating-linear-gradient(45deg,var(--nd) 0 3px,var(--mute) 3px 4px)}
+.kpi{font-size:13px;color:var(--mute);width:min(100%,360px)}.kpi b{color:var(--ink);font-weight:600}
+.kbar{display:flex;height:8px;border-radius:4px;overflow:hidden;margin-top:6px;background:var(--panel)}.kbar i{display:block;height:100%;background:var(--f)}
+.yr{grid-area:yr;display:grid;grid-template-columns:44px auto minmax(0,1fr);grid-template-areas:"p o t" ". . c";gap:2px 14px;align-items:center;padding:14px 0 0}
+#play{grid-area:p;width:44px;height:44px;border-radius:50%;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer;display:grid;place-items:center;padding:0}
+.yr output{grid-area:o;font:700 clamp(30px,4vw,44px)/1 "Noto Serif KR",serif;min-width:3.1ch}
+.track{grid-area:t}.scap{grid-area:c;margin:2px 0 0;max-width:90ch}
+#strip{display:block;width:100%;height:64px;cursor:pointer}
+#strip .b-T{fill:var(--act)}#strip .b-V{fill:var(--t3)}#strip .b-TC{fill:var(--l4)}#strip .b-R{fill:var(--l2)}#strip .b-na{fill:var(--mute)}#strip .sel{fill:var(--panel)}#strip text{fill:var(--mute);font-size:11px}
+#year{display:block;width:100%;margin:0;height:26px;background:none;-webkit-appearance:none;appearance:none;cursor:pointer}
+#year::-webkit-slider-runnable-track{height:2px;background:var(--rule)}#year::-moz-range-track{height:2px;background:var(--rule)}
+#year::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--acc);margin-top:-8px;border:2px solid var(--bg)}
+#year::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--acc);border:2px solid var(--bg)}
+@media(max-width:600px){.yr{grid-template-columns:44px minmax(0,1fr);grid-template-areas:"p o" "t t" "c c"}.plate{grid-template-areas:"map" "ctl" "desc" "under" "yr" "find"}.mapbox{padding-top:8px}}
+</style>
+<div class="wrap">
+  <h1 id="h1"><span lang="ko">전환기 정의 세계 지도, 1970–2024</span><span lang="en">Transitional justice around the world, 1970–2024</span></h1>
+  <p class="lede" lang="ko">1970–2024년 201개국의 전환기 재판, 진실위원회, 배상, 공직 배제를 한 지도에 모았다. 2024년 현재 민주화 이행이나 내전 종결로 계기가 열려 있는 <b>125개국</b> 가운데 <b>48개국</b>은 아직 아무 조치도 기록되지 않았다.</p>
+  <p class="lede" lang="en">Transitional trials, truth commissions, reparations and vetting in 201 countries, 1970–2024, on one map. Of the <b>125 countries</b> with an open window in 2024, after a democratic transition or the end of a civil war, <b>48</b> have no measure on record yet.</p>
+  <p class="small lnote" lang="ko">48개국 가운데 14개국은 계기가 2021년 이후에 열렸고, 재판 기록은 2020년까지만 있다. 시험판(v0.95) 자료이며 노력 점수는 검증 전 추정치다.</p>
+  <p class="small lnote" lang="en">For 14 of the 48 the window opened in 2021 or later, and trials are coded only through 2020. Beta data (v0.95); effort scores are unvalidated estimates.</p>
+
+  <div class="plate">
+    <div class="prow">
+      <div class="seg" role="group" aria-label="지도 지표 / Map measure">
+        <button data-layer="status" aria-pressed="true"><span lang="ko">적격 상태</span><span lang="en">Status</span></button>
+        <button data-layer="theta" aria-pressed="false"><span lang="ko">노력 점수</span><span lang="en">Effort score</span></button>
+        <button data-layer="acts" aria-pressed="false"><span lang="ko">누적 조치</span><span lang="en">Measures to date</span></button>
+        <button data-layer="L" aria-pressed="false"><span lang="ko">민주주의 기여</span><span lang="en">Democracy contribution</span></button>
+        <button data-layer="waves" aria-pressed="false"><span lang="ko">물결</span><span lang="en">Waves</span></button>
+      </div>
+      <div class="pill" role="group" aria-label="지역 / Region">
+        <button data-reg="world" aria-pressed="true"><span lang="ko">세계</span><span lang="en">World</span></button>
+        <button data-reg="americas" aria-pressed="false"><span lang="ko">아메리카</span><span lang="en">Americas</span></button>
+        <button data-reg="europe" aria-pressed="false"><span lang="ko">유럽</span><span lang="en">Europe</span></button>
+        <button data-reg="africa" aria-pressed="false"><span lang="ko">아프리카·중동</span><span lang="en">Africa &amp; Middle East</span></button>
+        <button data-reg="asia" aria-pressed="false"><span lang="ko">아시아·태평양</span><span lang="en">Asia-Pacific</span></button>
+      </div>
+    </div>
+    <div class="descs">
+    <p class="ldesc" data-desc="status"><span lang="ko">그해 각 나라에 전환기 정의의 계기(민주화 이행·내전 종결)가 열려 있었는지, 그 뒤 조치가 있었는지를 보여 준다.</span><span lang="en">Whether a country had an open window for transitional justice that year (after a democratic transition or the end of a civil war), and whether any measure followed.</span></p>
+    <p class="ldesc" data-desc="theta" hidden><span lang="ko">여덟 지표를 묶은 노력 점수(동적 모형)다. 0은 전체의 대략 가운데다. 구간이 넓으니 가까운 나라끼리의 순서는 읽지 않는다.</span><span lang="en">An effort score combining eight indicators (dynamic model). Zero is roughly the middle of all country-years. Intervals are wide, so do not rank close neighbours.</span></p>
+    <p class="ldesc" data-desc="acts" hidden><span lang="ko">1970년부터 그해까지 새로 시작된 재판·진실위원회·배상·공직 배제 건수의 합이다. 재판은 2020년까지 코딩되어 있다.</span><span lang="en">New trials, truth commissions, reparations and vetting policies from 1970 up to that year. Trials are coded through 2020.</span></p>
+    <p class="ldesc" data-desc="L" hidden><span lang="ko">조치가 5년 뒤 자유민주주의 지수 변화와 함께 움직인 정도를 쌓은 값이다. 모형 추정이며 인과 효과가 아니다. 빗금은 95% 구간이 0을 포함한다는 뜻이다.</span><span lang="en">Accumulated association between measures and the change in liberal democracy five years later. A model estimate, not a causal effect. Hatching: the 95% interval includes zero.</span></p>
+    <p class="ldesc" data-desc="waves" hidden><span lang="ko">지금의 적격 구간에서 몇 번째 활동 물결인지 보여 준다. 8년 넘게 쉬었다가 다시 시작하면 새 물결로 센다.</span><span lang="en">How many waves of activity the current eligibility spell has seen. Activity resuming after a gap of more than eight years counts as a new wave.</span></p>
+    </div>
+    <div class="mapbox" id="mapbox">
+      <svg id="mapsvg" viewBox="0 0 1000 440" preserveAspectRatio="xMidYMid meet" role="img" aria-label="세계 지도. 같은 자료는 아래 국가 목록에서도 볼 수 있다. / World map; the same data is in the country list below.">
+        <defs>
+          <pattern id="hp1" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect class="hp-bg" width="5" height="5"/><line class="hp-ln" x1="0" y1="0" x2="0" y2="5" stroke-width="1.2"/></pattern>
+          <pattern id="hp0" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line class="hp0-ln" x1="0" y1="0" x2="0" y2="4" stroke-width="1.4"/></pattern>
+        </defs>
+        <g id="gc"></g><g id="gh"></g><g id="gm"></g>
+      </svg>
+      <div class="load" id="load"><span lang="ko">지도와 자료를 불러오는 중</span><span lang="en">Loading map and data</span></div>
+      <div class="tip" id="tip" hidden></div>
+    </div>
+    <div class="under"><div class="legend" id="legend" aria-live="polite"></div><div class="kpi" id="kpi"></div></div>
+    <div class="yr">
+      <button id="play" aria-label="연도 재생 / Play years"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path id="playic" d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg></button>
+      <output id="yrout" for="year">2024</output>
+      <div class="track"><svg id="strip" aria-hidden="true"></svg><input type="range" id="year" min="1970" max="2024" step="1" value="2024" aria-label="연도 / Year"></div>
+      <p class="small scap" lang="ko">막대는 해마다 전 세계에서 새로 시작된 재판(파랑), 공직 배제(옅은 파랑), 진실위원회(초록), 배상(옅은 초록) 건수다. 재판은 2020년까지만 코딩되어 있고(2021년 이후 회색 표시), 2016년 이후의 감소는 코딩 시차일 수 있다. 막대를 눌러 연도를 고를 수 있다.</p>
+      <p class="small scap" lang="en">Bars: new trials (blue), vetting (light blue), truth commissions (green) and reparations (light green) worldwide each year. Trials are coded only through 2020 (grey ticks after), and the drop after 2016 may be a coding lag. Click a bar to pick a year.</p>
+    </div>
+    <div class="find"><label for="q"><span lang="ko">나라 찾기</span><span lang="en">Find a country</span></label><input id="q" list="qlist" autocomplete="off" placeholder="칠레, Chile …"><datalist id="qlist"></datalist></div>
+  </div>
+</div>
+</section>
+
+<section id="countries" class="band reg">
+<style>
+.reg{background:var(--panel)}
+.reg h2,.meth h2,.src h2{font-size:clamp(24px,3vw,32px)}
+.reg .intro{max-width:80ch;margin:8px 0 0}
+.fl{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.fl input,.fl select{font:inherit;font-size:16px;min-height:44px;padding:0 12px;border:1px solid var(--rule);border-radius:10px;background:var(--bg);color:var(--ink)}
+.fl input{flex:1 1 220px}
+.tblw{background:var(--bg);border:1px solid var(--rule);border-radius:12px}
+#tbl{border-collapse:collapse;width:100%;min-width:900px;font-size:14px}
+#tbl th,#tbl td{padding:8px 10px;border-bottom:1px solid var(--rule);text-align:right;white-space:nowrap}
+#tbl th:nth-child(-n+2),#tbl td:nth-child(-n+2){text-align:left}
+#tbl th{font-weight:600;vertical-align:bottom}
+#tbl th button{font:inherit;background:none;border:0;color:var(--ink);cursor:pointer;min-height:36px;padding:0;text-align:inherit}
+#tbl tbody tr{cursor:pointer}#tbl tbody tr:hover{background:var(--panel)}
+#tbl td a{text-decoration:none;font-weight:600}
+.ci{color:var(--mute);font-size:12px;margin-left:5px}.z0{color:var(--mute);margin-left:3px}
+.chip{display:inline-flex;align-items:center;white-space:nowrap}.chip .sw{width:10px;height:10px;border-radius:50%}
+.tfoot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 2px 0}
+</style>
+<div class="wrap">
+  <h2><span lang="ko">국가 목록</span><span lang="en">Countries</span></h2>
+  <p class="intro" lang="ko">각 나라 자료의 마지막 연도(대부분 2024년)를 기준으로 했다. 노력 점수 옆 괄호는 90% 구간, 민주주의 기여 옆 괄호는 95% 구간이며 ○ 표시는 그 구간이 0을 포함한다는 뜻이다. 조치 건수는 1970년부터의 합계다. 머리글을 누르면 정렬된다.</p>
+  <p class="intro" lang="en">Values are for each country's last year of data (mostly 2024). Brackets give the 90% interval for the effort score and the 95% interval for the democracy contribution; ○ marks an interval that includes zero. Counts run from 1970. Click a header to sort.</p>
+  <div class="fl">
+    <input id="tq" type="search" placeholder="국가 이름 / Country name" aria-label="국가 이름 검색 / Search countries">
+    <select id="treg" aria-label="지역 / Region"></select>
+    <select id="tst" aria-label="상태 / Status"></select>
+  </div>
+  <div class="tblw scroll"><table id="tbl"><thead></thead><tbody></tbody></table></div>
+  <div class="tfoot"><span class="small" id="tcount"></span><span><span class="small" id="tmsg" aria-live="polite"></span> <button class="btn" id="tcopy"><span lang="ko">표 복사 (TSV)</span><span lang="en">Copy table (TSV)</span></button></span></div>
+</div>
+</section>
+
+<section id="profile" class="band prof" hidden>
+<style>
+.prof .navl{display:flex;flex-wrap:wrap;gap:4px 18px}
+.prof .navl a{display:inline-flex;min-height:44px;align-items:center;text-decoration:none;color:var(--mute)}
+.prof .navl a:hover{color:var(--ink)}
+.kick{margin:8px 0 0}
+.pn{font-size:clamp(30px,4.2vw,46px);margin-top:4px}
+.pn .alt{font:400 18px/1.3 "IBM Plex Sans KR",sans-serif;color:var(--mute);margin-left:10px;white-space:nowrap}
+.pm{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;margin:10px 0 0;color:var(--mute);font-size:15px}
+.pm .chip{color:var(--ink);font-weight:600}
+.per{margin:6px 0 0;font-size:14px;color:var(--mute)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:0 24px;margin:22px 0 0;border-top:2px solid var(--ink)}
+.tile{padding:14px 0;border-bottom:1px solid var(--rule);display:grid;gap:2px;align-content:start}
+.tl{font-size:13px;color:var(--mute)}.tv{font:700 clamp(26px,3vw,34px)/1.15 "Noto Serif KR",serif}
+.pfig{margin:30px 0 0}.pfig figcaption{display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline;margin-bottom:6px}.pfig figcaption b{font-weight:600}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:0 32px}
+.prof svg text{font-size:12px;fill:var(--mute)}
+.prof .gx,.prof .gy{stroke:var(--rule)}.prof .gy.z{stroke:var(--mute);stroke-dasharray:2 3}
+.prof .el{fill:var(--panel)}.prof .bd{fill:var(--act);opacity:.17}
+.prof .ln{fill:none;stroke:var(--act);stroke-width:2.2;stroke-linejoin:round}.prof .ln2{fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linejoin:round}
+.prof .md{fill:none;stroke:var(--mute);stroke-width:1.3;stroke-dasharray:4 3}
+.prof .d-re{fill:var(--act)}.prof .d-rs{fill:var(--l4)}.prof .d-am{fill:var(--sil)}.prof .d-fx{fill:var(--mute)}.prof .na{fill:var(--panel)}
+.prof h3{font-size:20px;margin:36px 0 10px}
+.sp{border-collapse:collapse;width:100%;font-size:14px}
+.sp th,.sp td{padding:8px 10px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}.sp th{font-weight:600;font-size:13px;color:var(--mute)}
+.cb{display:inline-block;font-size:12px;border:1px solid var(--rule);border-radius:6px;padding:0 6px;margin:0 3px 3px 0;white-space:nowrap}
+.notes{padding-left:20px;margin:0}.notes li{margin:8px 0;max-width:74ch}
+.pact{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:26px}
+@media(max-width:600px){table.sp.stack tr{border-bottom:1px solid var(--rule)}table.sp.stack td{padding:4px 0 4px 9.5em;border:0}table.sp.stack td::before{width:9em;margin-inline-start:-9.5em;color:var(--mute);font-size:12px;line-height:1.35}}
+</style>
+<div class="wrap">
+  <div class="navl"><a href="#map"><span lang="ko">← 지도</span><span lang="en">← Map</span></a><a href="#countries"><span lang="ko">← 국가 목록</span><span lang="en">← All countries</span></a></div>
+  <div id="pf"></div>
+</div>
+</section>
+
+<section id="method" class="band meth">
+<style>
+.meth .lead{max-width:76ch;margin:10px 0 0;font-size:17px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:22px 44px;margin-top:22px}
+.cols article{border-top:1px solid var(--rule);padding-top:14px}
+.cols h3{font-size:19px;margin:0 0 6px}.cols p{margin:0;max-width:68ch}
+.warn{background:var(--panel);border-radius:12px;padding:18px 22px;margin-top:30px}
+.warn h3{font-size:19px}.warn ul{margin:8px 0 0;padding-left:20px}.warn li{margin:6px 0;max-width:80ch}
+</style>
+<div class="wrap">
+  <h2><span lang="ko">무엇을, 어떻게 재나</span><span lang="en">What is measured, and how</span></h2>
+  <p class="lead" lang="ko">전환기 정의(흔히 '과거사 청산'으로 불리는 것)는 독재나 내전이 끝난 뒤 과거의 인권 침해를 다루는 재판, 진실 규명, 배상, 공직 배제 같은 조치를 말한다. TJEI(전환기 정의 효능 지수)는 이런 조치가 있었는지 세는 데서 그치지 않고, 그 노력이 민주주의를 실제로 끌어올렸는지까지 재려는 지수다. 이 아카이브는 통합 데이터셋 v0.95(201개국, 1970–2024년, 9,871 국가-연도)를 지도와 나라별 기록으로 보여 준다.</p>
+  <p class="lead" lang="en">Transitional justice covers the trials, truth-seeking, reparations and vetting that deal with past human rights abuses after dictatorship or civil war. The Transitional Justice Efficacy Index (TJEI) does not stop at counting such measures; it tries to gauge whether the effort actually lifted democracy. This archive presents integrated dataset v0.95 (201 countries, 1970–2024, 9,871 country-years) as a map and country files.</p>
+  <div class="cols">
+    <article><h3><span lang="ko">적격 상태</span><span lang="en">Status</span></h3>
+      <p lang="ko">민주화 이행이나 내전 종결로 전환기 정의의 계기가 열린 기간을 '적격'으로 본다. 민주주의가 무너지면 이행 쪽 구간은 끝나고, 내전이 다시 일어나면 그동안 멈춘다. 조치 있음은 지금의 적격 구간 안에서 재판, 진실위원회, 배상, 공직 배제 가운데 하나 이상이 기록된 상태다. 무조치는 계기는 열렸지만 기록된 조치가 아직 없는 상태다. 비적격은 계기가 없거나 닫힌 상태다. 1970–2024년에 한 번이라도 적격이었던 나라는 147개국이다.</p>
+      <p lang="en">A country is "eligible" while a window for transitional justice is open after a democratic transition or the end of a civil war. A democratic breakdown closes a transition window; a renewed civil war pauses a post-conflict one. Action taken: at least one trial, truth commission, reparations policy or vetting policy recorded within the current spell. No action yet: the window is open but nothing is recorded. Not eligible: no window, or it has closed. 147 countries were eligible at some point in 1970–2024.</p></article>
+    <article><h3><span lang="ko">노력 점수</span><span lang="en">Effort score</span></h3>
+      <p lang="ko">재판 개시, 진실위원회 신설과 운영, 배상, 공직 배제, GTJD의 진행·후퇴 사건, 인권 범죄 사면의 여덟 지표를 하나로 묶은 점수다. 해마다 따로 재지 않고 지난해 점수에 이어서 재는 동적 모형이어서, 쌓아 온 노력이 점수에 남는다. 0은 전체 국가-연도의 대략 가운데다. 90% 구간의 중위 폭이 3.31로 넓으므로 구간이 겹치는 두 나라의 순서에는 의미를 두지 않는다.</p>
+      <p lang="en">A latent score built from eight indicators: trial openings, truth commission creation and operation, reparations, vetting, GTJD progress and setback events, and amnesties covering human rights crimes. The dynamic model carries each year's score forward from the last, so accumulated effort stays in the score. Zero is roughly the middle of all country-years. The median width of the 90% interval is 3.31, so the order of two countries with overlapping intervals means little.</p></article>
+    <article><h3><span lang="ko">누적 조치</span><span lang="en">Measures to date</span></h3>
+      <p lang="ko">1970년부터 그해까지 새로 시작된 전환기 재판, 진실위원회, 배상 정책, 공직 배제 정책의 건수를 더한 값이다. 재판은 민주화나 분쟁 시기에 국가 요원이 저지른 인권 범죄에 대한 국내 기소만 센다. 사면과 외국·국제 재판은 나라별 기록에 따로 표시했다.</p>
+      <p lang="en">The sum of new transitional trials, truth commissions, reparations policies and vetting policies from 1970 up to the year shown. Trials count only domestic prosecutions of state agents for human rights crimes committed during transition or conflict. Amnesties and foreign or international trials appear separately in the country files.</p></article>
+    <article><h3><span lang="ko">민주주의 기여 (TJEI-L)</span><span lang="en">Democracy contribution (TJEI-L)</span></h3>
+      <p lang="ko">각 조치가 5년 뒤 자유민주주의 지수(V-Dem) 변화와 함께 움직인 정도를 국가·연도 고정효과 모형으로 추정하고, 그 계수에 나라별 실제 조치량을 곱해 쌓은 값이다. 함께 움직였다는 관찰이며 원인을 증명한 것이 아니다. 147개국 가운데 89개국은 95% 구간이 0보다 크다. 민주주의 후퇴를 막는 쪽의 기여(TJEI-R)는 147개국 모두 구간이 0을 포함하므로 지도에 올리지 않고 나라별 기록에만 구간과 함께 적었다.</p>
+      <p lang="en">The association of each measure with the change in V-Dem's liberal democracy index five years later is estimated with country and year fixed effects; the coefficients are multiplied by each country's actual measures and accumulated. It records co-movement, not proof of cause. For 89 of 147 countries the 95% interval lies above zero. The resilience counterpart (TJEI-R) has intervals including zero for all 147 countries, so it is not mapped and appears only in country files with its interval.</p></article>
+    <article><h3><span lang="ko">물결</span><span lang="en">Waves</span></h3>
+      <p lang="ko">첫 조치 뒤 8년 넘게 조치가 없다가 다시 시작되면 새 물결로 센다. 적격 구간 290개 가운데 104개(36%)는 아무 조치도 없었고, 두 번째 물결 이상을 맞은 구간은 31개(약 11%)다. 8년이라는 기준은 연구자가 정한 것이다.</p>
+      <p lang="en">Activity that resumes after more than eight years without any measure counts as a new wave. Of 290 eligibility spells, 104 (36%) saw no measure at all and 31 (about 11%) reached a second wave or more. The eight-year threshold is the researcher's choice.</p></article>
+    <article><h3><span lang="ko">지도 읽기</span><span lang="en">Reading the map</span></h3>
+      <p lang="ko">지도는 지금의 국경 위에 그린다. 해체 전의 소련, 유고슬라비아, 체코슬로바키아 지역과 분리 전의 에리트레아, 남수단, 방글라데시 지역은 그해 속해 있던 나라의 값으로 칠한다. 분단기의 독일, 예멘, 베트남은 빗금으로 두었고 국가 목록에서 각각 볼 수 있다. 아주 작은 나라는 동그라미로 표시했다.</p>
+      <p lang="en">The map uses today's borders. Before they dissolved, the Soviet Union, Yugoslavia and Czechoslovakia colour all their former territory, as do Ethiopia, Sudan and Pakistan for Eritrea, South Sudan and Bangladesh before secession. Divided Germany, Yemen and Vietnam are hatched; each half is in the country list. Very small states are drawn as circles.</p></article>
+  </div>
+  <div class="warn"><h3><span lang="ko">읽을 때 주의</span><span lang="en">Before you read too much into it</span></h3>
+    <ul lang="ko">
+      <li>시험판(v0.95 beta)이다. 노력 점수는 검증 전 프로토타입 추정치(SVI)여서, 코드북은 논문·발표에 인용하지 말고 탐색적 용도로만 쓰도록 권한다.</li>
+      <li>구간은 잠정적이다. 노력 점수의 90% 구간은 실제보다 좁을 수 있고, 민주주의 기여의 95% 구간은 계수 추정의 불확실성만 반영한다.</li>
+      <li>전환기 재판은 2020년까지만 코딩되어 있다. 2016년 이후 활동이 줄어든 것처럼 보이는 것도 실제 감소가 아니라 코딩 시차일 수 있다(확인 필요).</li>
+      <li>빈칸(–)은 0이 아니라 자료가 없다는 뜻이다.</li>
+    </ul>
+    <ul lang="en">
+      <li>This is a beta (v0.95). Effort scores are prototype estimates (SVI) that have not been validated; the codebook asks that they not be cited in papers or talks and be used for exploration only.</li>
+      <li>Intervals are provisional. The 90% intervals for effort may be too narrow, and the 95% intervals for the democracy contribution reflect coefficient uncertainty only.</li>
+      <li>Transitional trials are coded only through 2020. The apparent fall in activity after 2016 may be a coding lag rather than a real decline (to be checked).</li>
+      <li>A dash (–) means no data, not zero.</li>
+    </ul>
+  </div>
+</div>
+</section>
+
+<section id="sources" class="band src">
+<style>
+.src{border-top:1px solid var(--rule)}
+.refs{margin:0;padding-left:20px}.refs li{margin:6px 0;max-width:72ch}
+.src .cite{font-family:"Noto Serif KR",serif;font-size:17px;margin:0 0 10px}
+.src a{color:var(--act);font-weight:600}
+</style>
+<div class="wrap">
+  <h2><span lang="ko">자료와 인용</span><span lang="en">Data and citation</span></h2>
+  <div class="cols">
+    <article><h3><span lang="ko">원자료</span><span lang="en">Sources</span></h3>
+      <ul class="refs">
+        <li>TJET (Transitional Justice Evaluation Tools): Dancy, Thoms, Pham, Sikkink &amp; Vinck (2025), <i>Journal of Peace Research</i> 62(7). tjet-db 2026-03-31.</li>
+        <li>V-Dem Dataset v15 <span lang="ko">(자유민주주의 지수, 민주주의 후퇴 사건)</span><span lang="en">(liberal democracy index, episodes of regime transformation)</span>.</li>
+        <li>Fariss, Latent Human Rights Protection Scores v4.01, doi:10.7910/DVN/RQ85GK.</li>
+        <li>GTJD: Bates, Cinar &amp; Nalepa (2020), <i>Perspectives on Politics</i>, doi:10.7910/DVN/UK62GK.</li>
+        <li>PCJ: Binningsbø, Loyle, Gates &amp; Elster (2012), <i>Journal of Peace Research</i> 49(5); <span lang="ko">1946–2016 갱신판</span><span lang="en">1946–2016 update</span>.</li>
+        <li>UCDP <span lang="ko">분쟁 변수(TJET 가공판)</span><span lang="en">conflict variables (as processed by TJET)</span>.</li>
+        <li><span lang="ko">모형 구조</span><span lang="en">Model architecture</span>: Kenwick (2020), "Self-Reinforcing Civilian Control," <i>International Studies Quarterly</i> 64: 71–84.</li>
+        <li><span lang="ko">지도 경계</span><span lang="en">Boundaries</span>: Natural Earth 1:50m <span lang="ko">(퍼블릭 도메인)</span><span lang="en">(public domain)</span>, world-atlas 2.0.2.</li>
+      </ul></article>
+    <article><h3><span lang="ko">인용과 문서</span><span lang="en">Citation and documents</span></h3>
+      <p class="cite">이화준. 2026. TJEI 통합 데이터셋 v0.95 (beta). 전남대학교.</p>
+      <p lang="ko">변수 정의와 구축 규칙은 코드북에, 지수를 만드는 이유는 소개 페이지에 있다. 나라별 기록의 복사 단추로 연도별 자료를 표 형식(TSV)으로 가져갈 수 있다.</p>
+      <p lang="en">Variable definitions and construction rules are in the codebook; the rationale is on the introduction page. The copy button on each country file exports its yearly data as a table (TSV).</p>
+      <p><a href="../codebook.html"><span lang="ko">코드북</span><span lang="en">Codebook</span></a> · <a href="../"><span lang="ko">TJEI 소개</span><span lang="en">About TJEI</span></a></p></article>
+  </div>
+</div>
+</section>
+</main>
+
+<footer class="band foot">
+<style>.foot{padding-top:20px;padding-bottom:28px;border-top:1px solid var(--rule)}.foot p{margin:0}</style>
+<div class="wrap small">
+  <p lang="ko">TJEI 전환기 정의 아카이브 · 통합 데이터셋 v0.95 (beta, 2026년 10월 구축) · 페이지 2026년 12월 · 시험판이므로 수치는 바뀔 수 있다.</p>
+  <p lang="en">TJEI Transitional Justice Archive · integrated dataset v0.95 (beta, built October 2026) · page December 2026 · beta figures may change.</p>
+  <noscript><p>이 페이지는 자바스크립트가 있어야 지도와 표를 보여 준다. / This page needs JavaScript for the map and tables.</p></noscript>
+</div>
+</footer>
+
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const Y0=1970,Y1=2024,N=55;
+const fmt=(v,d=2)=>v==null||Number.isNaN(v)?'–':(v<0?'−':'')+Math.abs(v).toFixed(d);
+const sgn=(v,d=2)=>v==null?'–':(v>0?'+':'')+fmt(v,d);
+let LANG=document.documentElement.classList.contains('en')?'en':'ko';
+const tr=(k,e)=>LANG==='en'?e:k;
+let W=null,D=null,FM={},byC={},byId={},byFid={},S={},CA={},MED=[];
+let layer='status',year=Y1,region='world',playT=null,sortK='name',sortD=1,pinned=false,lastPtr='mouse',raf=0;
+
+const LBL={act:['조치 있음','Action taken'],sil:['무조치','No action yet'],inel:['비적격','Not eligible'],
+ t5:['3.5 이상','3.5 and above'],t4:['2 – 3.5','2 – 3.5'],t3:['1 – 2','1 – 2'],t2:['0 – 1','0 – 1'],t1:['−1 – 0','−1 – 0'],t0:['−1 미만','below −1'],
+ a5:['26건 이상','26+'],a4:['11–25건','11–25'],a3:['6–10건','6–10'],a2:['3–5건','3–5'],a1:['1–2건','1–2'],a0:['0건','0'],
+ l5:['0.4 이상','0.4+'],l4:['0.2–0.4','0.2–0.4'],l3:['0.1–0.2','0.1–0.2'],l2:['0.05–0.1','0.05–0.1'],l1:['0.01–0.05','0.01–0.05'],l0:['0.01 미만','below 0.01'],
+ w3:['3회','3'],w2:['2회','2'],w1:['1회','1'],w0:['아직 없음','none yet']};
+const lb=k=>LBL[k][LANG==='en'?1:0];
+const LNAME={status:['적격 상태','Status'],theta:['노력 점수','Effort score'],acts:['누적 조치','Measures to date'],L:['민주주의 기여','Democracy contribution'],waves:['물결','Waves']};
+const REGS=[['all','모든 지역','All regions'],['americas','아메리카','Americas'],['europe','유럽','Europe'],['africa','아프리카','Africa'],['asia','아시아','Asia'],['oceania','오세아니아','Oceania']];
+const STS=[['all','모든 상태','All statuses'],['2','조치 있음','Action taken'],['1','무조치','No action yet'],['0','비적격','Not eligible']];
+const COMBO={T:['재판','Trials'],A:['사면','Amnesty'],C:['진실위','Truth comm.'],R:['배상','Reparations'],V:['공직 배제','Vetting']};
+const NOTES={
+ 732:[['재판 착수 지연이 0년으로 나오는 것은 TJET가 1987년에 전환기 재판 1건을 코딩했기 때문이다(1987년 1건, 1988년 2건, 1995년 1건). 1987년 재판의 실체는 아직 확인하지 못했다. 전두환·노태우 재판은 1995년이다.','The zero-year delay to the first trial reflects TJET coding one transitional trial in 1987 (one in 1987, two in 1988, one in 1995). The 1987 case has not yet been identified; the trials of Chun Doo-hwan and Roh Tae-woo began in 1995.'],
+      ['2005년 진실위원회 신설 뒤 12년 동안 기록된 조치가 없다가 2018년 진실위원회 신설로 활동이 다시 시작되어, 이 구간의 물결은 2회로 계수된다.','After a truth commission in 2005, no measure is recorded for twelve years; a new truth commission in 2018 restarts activity, so this spell counts two waves.']],
+ 713:[['가해자 재판이 0건인 것은 오류가 아니라 대만 사례의 실제 특징이다. 조치는 배상(1995년 2·28 사건, 1998년 백색테러)과 진실위원회(2017년)에 모여 있다. 2016년 부당당산처리위원회는 TJET에 잡히지 않았을 가능성이 있다(확인 필요).','Zero perpetrator trials is a real feature of the Taiwanese case, not an error. Measures centre on reparations (1995 for the 2-28 Incident, 1998 for the White Terror) and a truth commission (2017). The 2016 Ill-gotten Party Assets Settlement Committee may not be captured by TJET (to be checked).']],
+ 710:[['중국의 적격 상태는 1940년대 내전 종결을 코딩한 데서 비롯된다. 계기는 열려 있으나 활동이 없어 노력 점수가 내려가는 사례다. TJET 기록은 1975년 국공내전 전범 사면 1건뿐이며, 문화대혁명 피해자 복권은 TJET 체계 밖에 있다.','China’s eligibility is a legacy of coding the end of the 1940s civil war. With the window open but no activity, its effort score drifts down. TJET records only a 1975 amnesty for civil-war prisoners; rehabilitations after the Cultural Revolution fall outside TJET’s scope.']],
+ 731:[['북한은 비적격이다. 한국전쟁은 국가 간 전쟁이어서 PCJ의 내전 기준에 들지 않는다. TJET 기록은 체제 유지용 일반사면 2건(1978·2001년)뿐이다. 1950년대 숙청은 가해 체제의 조치이므로 전환기 정의로 보지 않는다. 북한의 V-Dem·Fariss 값은 불확실성이 크다.','North Korea is not eligible: the Korean War was an interstate war and falls outside the PCJ civil-war criterion. TJET records only two regime-serving general amnesties (1978, 2001). The purges of the 1950s were acts of the perpetrating regime, not transitional justice. V-Dem and Fariss values for North Korea are highly uncertain.']],
+ 155:[['국내 주도성 0.97에서 모자라는 몫은 피노체트 관련 외국 재판이다. 초국적 책임 추궁, 이른바 정의의 폭포가 자료에 잡힌 사례다.','The shortfall below full domestic ownership (0.97) comes from foreign trials linked to Pinochet, a case where transnational prosecution, the justice cascade, shows up in the data.']]};
+
+const nm=c=>LANG==='en'?c.en:c.ko;
+function nameAt(c,y){if(c.names)for(const p of c.names)if(y>=p[0]&&y<=p[1])return LANG==='en'?p[3]:p[2];return nm(c);}
+function featName(fid){const c=byFid[fid];if(c)return nm(c);const f=FM[fid];return f?(LANG==='en'?f.n:(f.k||f.n)):fid;}
+function ser(c){let s=S[c];if(s)return s;const r=D.series[c];s={};for(const k in r)s[k]=r[k].split(',').map(v=>v===''?null:+v);return S[c]=s;}
+function cumA(c){if(CA[c])return CA[c];const s=ser(c);let a=0;return CA[c]=s.st.map((st,i)=>{if(st==null)return null;a+=(s.T[i]||0)+(s.TC[i]||0)+(s.R[i]||0)+(s.V[i]||0);return a;});}
+function segAt(fid,y){const s=D.features[fid];if(!s)return null;for(const g of s)if(y>=g[1]&&y<=g[2])return g;return null;}
+const chip=st=>st==null?'–':`<span class="chip"><i class="sw ${['inel','sil','act'][st]}"></i>${esc(lb(['inel','sil','act'][st]))}</span>`;
+const zero=(lo,hi)=>lo!=null&&hi!=null&&lo<=0&&hi>=0;
+
+const LY={
+ status:{keys:['act','sil','inel'],cls:(c,i)=>['inel','sil','act'][ser(c).st[i]]},
+ theta:{keys:['t5','t4','t3','t2','t1','t0'],cls:(c,i)=>{const v=ser(c).th[i];return v==null?'nd':v>=3.5?'t5':v>=2?'t4':v>=1?'t3':v>=0?'t2':v>=-1?'t1':'t0';}},
+ acts:{keys:['a5','a4','a3','a2','a1','a0'],cls:(c,i)=>{const v=cumA(c)[i];return v==null?'nd':v===0?'a0':v<=2?'a1':v<=5?'a2':v<=10?'a3':v<=25?'a4':'a5';}},
+ L:{keys:['l5','l4','l3','l2','l1','l0','inel'],cls:(c,i)=>{const s=ser(c);if(!s.st[i])return 'inel';const v=s.L[i];return v==null?'inel':v<.01?'l0':v<.05?'l1':v<.1?'l2':v<.2?'l3':v<.4?'l4':'l5';}},
+ waves:{keys:['w3','w2','w1','w0','inel'],cls:(c,i)=>{const s=ser(c);if(!s.st[i])return 'inel';const v=s.w[i];return v==null?'inel':v===0?'w0':v===1?'w1':v===2?'w2':'w3';}}};
+function clsOf(c,i){return ser(c).st[i]==null?'nd':LY[layer].cls(c,i);}
+function flag0(c,i){if(layer!=='L')return false;const s=ser(c);return s.st[i]>0&&zero(s.Llo[i],s.Lhi[i]);}
+
+function buildMap(){
+  let p='',m='';
+  for(const f of W.f){
+    const id='f'+f.id.replace(/[^A-Za-z0-9-]/g,'_');
+    if(f.d)p+=`<path class="c nd" id="${id}" data-f="${esc(f.id)}" d="${f.d}"/>`;
+    if(f.a<6&&D.features[f.id])m+=`<circle class="c nd" data-f="${esc(f.id)}" cx="${f.c[0]}" cy="${f.c[1]}" r="3.2"/>`;
+  }
+  $('#gc').innerHTML=p;$('#gm').innerHTML=m;zoom(region);
+}
+function paint(){
+  const i=year-Y0,cnt={};
+  for(const c of D.countries){if(ser(c.c).st[i]==null)continue;const k=clsOf(c.c,i);cnt[k]=(cnt[k]||0)+1;if(flag0(c.c,i))cnt.z=(cnt.z||0)+1;}
+  let h='';
+  for(const el of $$('#gc .c,#gm .c')){
+    const g=segAt(el.dataset.f,year);let k='nd';
+    if(g){if(g[0]===-1)k='split';else{k=clsOf(g[0],i);if(el.tagName==='path'&&flag0(g[0],i))h+=`<path d="${el.getAttribute('d')}"/>`;}}
+    el.setAttribute('class','c '+k);
+  }
+  $('#gh').innerHTML=h;legend(cnt);kpi(i);$('#yrout').textContent=year;drawStrip();
+  if(pinned)$('#tip').hidden=true,pinned=false;
+}
+function legend(cnt){
+  let h=`<b>${esc(LNAME[layer][LANG==='en'?1:0])}</b>`;
+  for(const k of LY[layer].keys)h+=`<span><i class="sw ${k}"></i>${esc(lb(k))}<em>${cnt[k]||0}</em></span>`;
+  if(layer==='L')h+=`<span><i class="sw hz"></i>${tr('95% 구간이 0 포함','95% interval includes 0')}<em>${cnt.z||0}</em></span>`;
+  h+=`<span><i class="sw dv"></i>${tr('분단 시기','Divided state')}</span><span><i class="sw nd"></i>${tr('자료 없음','No data')}</span>`;
+  $('#legend').innerHTML=h;
+}
+function kpi(i){
+  const G=D.global_,a=G.nAct[i],s=G.nSil[i],n=G.nIn[i],t=a+s+n;
+  $('#kpi').innerHTML=`<div>${year}${tr('년','')} · ${tr('적격','eligible')} <b>${a+s}</b> · ${tr('조치 있음','action')} <b>${a}</b> · ${tr('무조치','no action')} <b>${s}</b> · ${tr('비적격','not eligible')} <b>${n}</b></div><div class="kbar"><i class="act" style="width:${a/t*100}%"></i><i class="sil" style="width:${s/t*100}%"></i><i class="inel" style="width:${n/t*100}%"></i></div>`;
+}
+function zoom(r){
+  region=r;const vb=W.regions[r];$('#mapsvg').setAttribute('viewBox',vb.join(' '));const k=vb[2]/1000;
+  for(const c of $$('#gm circle'))c.setAttribute('r',(3.2*k).toFixed(2));
+  for(const id of ['hp0','hp1'])$('#'+id).setAttribute('patternTransform',`rotate(45) scale(${k.toFixed(3)})`);
+  for(const b of $$('[data-reg]'))b.setAttribute('aria-pressed',b.dataset.reg===r);
+}
+function drawStrip(){
+  const sv=$('#strip');if(!D)return;const w=sv.clientWidth,h=sv.clientHeight;if(!w)return;
+  const G=D.global_,X=i=>9+i*(w-18)/(N-1),bw=Math.max(1.5,(w-18)/N*.62),base=h-16;let mx=1;
+  for(let i=0;i<N;i++)mx=Math.max(mx,(G.T[i]||0)+G.TC[i]+G.R[i]+G.V[i]);
+  const k=(base-4)/mx,i0=year-Y0;
+  let s=`<rect class="sel" x="${(X(i0)-bw).toFixed(1)}" y="0" width="${(bw*2).toFixed(1)}" height="${base}"/>`;
+  for(let i=0;i<N;i++){let y=base;const x=(X(i)-bw/2).toFixed(1);
+    for(const [key,cl] of [['T','b-T'],['V','b-V'],['TC','b-TC'],['R','b-R']]){const v=G[key][i]||0;if(!v)continue;const hh=v*k;y-=hh;s+=`<rect class="${cl}" x="${x}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${hh.toFixed(1)}"/>`;}
+    if(G.T[i]==null)s+=`<rect class="b-na" x="${x}" y="${base+1}" width="${bw.toFixed(1)}" height="2"/>`;}
+  for(let yv=Y0;yv<=2020;yv+=(w<520?20:10))s+=`<text x="${yv===Y0?0:X(yv-Y0).toFixed(1)}" y="${h-2}" text-anchor="${yv===Y0?'start':'middle'}">${yv}</text>`;
+  sv.innerHTML=s;
+}
+function setYear(y){year=Math.max(Y0,Math.min(Y1,y));$('#year').value=year;if(!raf)raf=requestAnimationFrame(()=>{raf=0;paint();});}
+function stopPlay(){clearInterval(playT);playT=null;$('#playic').setAttribute('d','M4 2.5v11l9-5.5z');}
+
+function targetOf(fid){const own=byFid[fid];if(own)return own.id;const g=segAt(fid,year);return g&&g[0]>0?byC[g[0]].id:null;}
+function tipHtml(fid){
+  const i=year-Y0,g=segAt(fid,year),fn=featName(fid);
+  if(!g)return `<b>${esc(fn)}</b><span class="small">${year} · ${tr('이 해 자료 없음','no data this year')}</span>`;
+  if(g[0]===-1)return `<b>${esc(fn)}</b><span class="small">${year} · ${tr('분단 시기','divided')}: ${g[3].map(c=>esc(nameAt(byC[c],year))).join(', ')}</span>`;
+  const c=byC[g[0]],s=ser(c.c),st=s.st[i];
+  let h=`<b>${esc(fn)}</b><span class="small">${year}${byFid[fid]!==c?' · '+esc(nameAt(c,year))+' '+tr('자료','data'):(c.names?' · '+esc(nameAt(c,year)):'')}</span><div>${chip(st)}</div>`;
+  if(layer==='theta')h+=`<div class="v">${fmt(s.th[i])}</div><span class="small">90% [${fmt(s.lo[i])}, ${fmt(s.hi[i])}]${s.pct[i]!=null?' · '+tr('적격국 중 백분위 ','percentile ')+s.pct[i]:''}</span>`;
+  else if(layer==='acts')h+=`<div class="v">${cumA(c.c)[i]}${tr('건','')}</div><span class="small">${tr('1970년부터 '+year+'년까지','1970 to '+year)}</span>`;
+  else if(layer==='L'&&st)h+=`<div class="v">${sgn(s.L[i],3)}</div><span class="small">95% [${fmt(s.Llo[i],3)}, ${fmt(s.Lhi[i],3)}]</span>`;
+  else if(layer==='waves'&&st)h+=`<div class="v">${s.w[i]??'–'}${tr('회','')}</div>`;
+  return h;
+}
+function showTip(fid,x,y,pin){
+  const tip=$('#tip'),t=targetOf(fid);
+  tip.innerHTML=tipHtml(fid)+(pin&&t?`<a href="#country-${t}">${tr('나라 기록 보기 →','Open country file →')}</a>`:'');
+  tip.hidden=false;tip.classList.toggle('pin',pin);
+  const r=$('#mapbox').getBoundingClientRect(),w=tip.offsetWidth,hh=tip.offsetHeight;
+  let L=x-r.left+14,T=y-r.top+14;if(L+w>r.width)L=Math.max(4,x-r.left-w-14);if(T+hh>r.height)T=Math.max(4,y-r.top-hh-14);
+  tip.style.left=L+'px';tip.style.top=T+'px';
+}
+
+const COLS=[['name','국가','Country'],['st','상태','Status'],['th','노력 점수','Effort score'],['pct','백분위','Percentile'],['T','재판','Trials'],['TC','진실위','Truth comm.'],['R','배상','Reparations'],['V','공직 배제','Vetting'],['w','물결','Waves'],['L','민주주의 기여','Dem. contribution']];
+function val(c,k){return k==='name'?nm(c):k==='w'?(c.st?c.w:null):['T','TC','R','V'].includes(k)?c.n[k]:c[k];}
+function rowsNow(){
+  const q=$('#tq').value.trim().toLowerCase(),rg=$('#treg').value,sf=$('#tst').value;
+  const rows=D.countries.filter(c=>(!q||c.ko.toLowerCase().includes(q)||c.en.toLowerCase().includes(q)||c.iso3.toLowerCase()===q)&&(rg==='all'||c.reg===rg)&&(sf==='all'||String(c.st)===sf));
+  return rows.sort((a,b)=>{const x=val(a,sortK),y=val(b,sortK);if(sortK==='name')return sortD*x.localeCompare(y,LANG);if(x==null&&y==null)return nm(a).localeCompare(nm(b),LANG);if(x==null)return 1;if(y==null)return -1;return sortD*(x-y)||nm(a).localeCompare(nm(b),LANG);});
+}
+function table(){
+  const rows=rowsNow();
+  $('#tbl thead').innerHTML='<tr>'+COLS.map(([k,a,b])=>`<th scope="col" aria-sort="${k===sortK?(sortD>0?'ascending':'descending'):'none'}"><button data-k="${k}">${esc(tr(a,b))}${k===sortK?(sortD>0?' ↑':' ↓'):''}</button></th>`).join('')+'</tr>';
+  $('#tbl tbody').innerHTML=rows.map(c=>`<tr data-id="${esc(c.id)}"><td><a href="#country-${esc(c.id)}">${esc(nm(c))}</a>${c.y1<Y1||c.y0>Y0?`<span class="ci">${c.y0}–${c.y1}</span>`:''}</td><td>${chip(c.st)}</td><td>${fmt(c.th)}<span class="ci">[${fmt(c.lo)}, ${fmt(c.hi)}]</span></td><td>${c.pct==null?'–':Math.round(c.pct)}</td><td>${c.n.T}</td><td>${c.n.TC}</td><td>${c.n.R}</td><td>${c.n.V}</td><td>${c.st&&c.w!=null?c.w:'–'}</td><td>${c.L==null?'–':sgn(c.L,2)+`<span class="ci">[${fmt(c.Llo,2)}, ${fmt(c.Lhi,2)}]</span>`+(zero(c.Llo,c.Lhi)?'<span class="z0" title="'+esc(tr('95% 구간이 0 포함','95% interval includes 0'))+'">○</span>':'')}</td></tr>`).join('');
+  $('#tcount').textContent=tr(`${rows.length}개국 표시 · 전체 ${D.countries.length}개국`,`${rows.length} of ${D.countries.length} countries`);
+}
+function tsvTable(){
+  const h=['country','country_ko','iso3','ccode_cow','last_year','status','theta_drift','theta_lo90','theta_hi90','theta_pct_year','trials_tj','tc_new','rep_new','vet_new','amnesty','trials_foreign','trials_intl','waves_current_spell','tjei_L_cum','L_lo95','L_hi95','tjei_R_cum','R_lo95','R_hi95'];
+  const v=x=>x==null?'':x;
+  return [h.join('\t')].concat(rowsNow().map(c=>[c.en,c.ko,c.iso3,c.c,c.y1,['ineligible','silent','active'][c.st],v(c.th),v(c.lo),v(c.hi),v(c.pct),c.n.T,c.n.TC,c.n.R,c.n.V,c.n.A,c.n.F,c.n.I,v(c.w),v(c.L),v(c.Llo),v(c.Lhi),v(c.R),v(c.Rlo),v(c.Rhi)].join('\t'))).join('\n');
+}
+async function copyText(txt,el){
+  let ok=false;try{await navigator.clipboard.writeText(txt);ok=true;}catch(e){const ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{ok=document.execCommand('copy');}catch(_){}ta.remove();}
+  el.textContent=ok?tr('복사했습니다','Copied'):tr('복사하지 못했습니다. 브라우저가 클립보드 쓰기를 막았습니다.','Could not copy: the browser blocked clipboard access.');
+}
+
+function runs(a){const o=[];let cur=null;a.forEach((v,i)=>{if(v==null){cur=null;return;}if(!cur){cur=[];o.push(cur);}cur.push(i);});return o;}
+function frame(svg,ml){const w=svg.clientWidth,h=svg.clientHeight,nar=w<520;const L=nar?Math.min(ml,34):ml,R=w-10,T=10,B=h-24;return {w,h,nar,L,R,T,B,X:y=>L+(y-Y0)/(Y1-Y0)*(R-L)};}
+function xAxis(f){let s='';for(let y=Y0;y<=2020;y+=(f.nar?20:10)){const x=f.X(y).toFixed(1);s+=`<line class="gx" x1="${x}" x2="${x}" y1="${f.T}" y2="${f.B}"/><text x="${x}" y="${f.B+16}" text-anchor="middle">${y}</text>`;}return s;}
+function elig(f,s){const u=(f.R-f.L)/(Y1-Y0);return runs(s.st.map(v=>v>0?1:null)).map(r=>`<rect class="el" x="${(f.X(Y0+r[0])-u/2).toFixed(1)}" y="${f.T}" width="${(u*r.length).toFixed(1)}" height="${f.B-f.T}"/>`).join('');}
+function yAxis(f,lo,hi,step,Yv,d=0){let s='';for(let v=Math.ceil(lo/step)*step;v<=hi+1e-9;v+=step){const y=Yv(v).toFixed(1);s+=`<line class="gy${Math.abs(v)<1e-9?' z':''}" x1="${f.L}" x2="${f.R}" y1="${y}" y2="${y}"/><text x="${f.L-6}" y="${(+y+4).toFixed(1)}" text-anchor="end">${fmt(v,d)}</text>`;}return s;}
+const path=(v,f,Yv)=>runs(v).map(r=>'M'+r.map(i=>f.X(Y0+i).toFixed(1)+','+Yv(v[i]).toFixed(1)).join('L')).join('');
+function drawTheta(svg,c){
+  const f=frame(svg,72);if(!f.w)return;const s=ser(c.c);let lo=0,hi=0;
+  for(let i=0;i<N;i++){if(s.lo[i]!=null){lo=Math.min(lo,s.lo[i]);hi=Math.max(hi,s.hi[i]);}if(MED[i]!=null){lo=Math.min(lo,MED[i]);hi=Math.max(hi,MED[i]);}}
+  lo=Math.floor(lo);hi=Math.ceil(hi);const Yv=v=>f.B-(v-lo)/(hi-lo)*(f.B-f.T);
+  const band=runs(s.lo).map(r=>'M'+r.map(i=>f.X(Y0+i).toFixed(1)+','+Yv(s.hi[i]).toFixed(1)).join('L')+'L'+r.slice().reverse().map(i=>f.X(Y0+i).toFixed(1)+','+Yv(s.lo[i]).toFixed(1)).join('L')+'Z').join('');
+  svg.innerHTML=elig(f,s)+yAxis(f,lo,hi,hi-lo>8?2:1,Yv)+xAxis(f)+`<path class="bd" d="${band}"/><path class="md" d="${path(MED.map((m,i)=>s.st[i]==null?null:m),f,Yv)}"/><path class="ln" d="${path(s.th,f,Yv)}"/>`;
+}
+function drawEvents(svg,c){
+  const f=frame(svg,104);if(!f.w)return;const s=ser(c.c);
+  const FI=s.F.map((v,i)=>v==null&&s.I[i]==null?null:(v||0)+(s.I[i]||0));
+  const rows=[['T',s.T,'d-re','재판','Trials'],['V',s.V,'d-re','공직 배제','Vetting'],['TC',s.TC,'d-rs','진실위원회','Truth commissions'],['R',s.R,'d-rs','배상','Reparations'],['A',s.A,'d-am','사면','Amnesties'],['FI',FI,'d-fx','외국·국제 재판','Foreign & intl trials']];
+  const rh=(f.B-f.T)/rows.length;let g=xAxis(f);
+  rows.forEach(([k,a,cl,ko,en],j)=>{
+    const cy=f.T+rh*(j+.5)+(f.nar?5:0),lab=tr(ko,en);
+    g+=f.nar?`<text x="${f.L}" y="${(f.T+rh*j+10).toFixed(1)}">${esc(lab)}</text>`:`<text x="${f.L-8}" y="${(cy+4).toFixed(1)}" text-anchor="end">${esc(lab)}</text>`;
+    g+=`<line class="gy" x1="${f.L}" x2="${f.R}" y1="${cy.toFixed(1)}" y2="${cy.toFixed(1)}"/>`;
+    if(k==='T'){const na=runs(a.map((v,i)=>v==null&&s.st[i]!=null?1:null));for(const r of na){const x0=f.X(Y0+r[0])-3,x1=f.X(Y0+r[r.length-1])+3;g+=`<rect class="na" x="${x0.toFixed(1)}" y="${(cy-rh*.35).toFixed(1)}" width="${(x1-x0).toFixed(1)}" height="${(rh*.7).toFixed(1)}"><title>${esc(tr('재판 미코딩 연도','years with trials not coded'))}</title></rect>`;}}
+    a.forEach((v,i)=>{if(!v)return;const r=Math.min(rh*.46,2.6+1.7*Math.sqrt(v));const extra=k==='A'&&s.AH[i]?tr(` (인권범죄 포괄 ${s.AH[i]}건)`,` (${s.AH[i]} covering rights crimes)`):'';
+      g+=`<circle class="${cl}" cx="${f.X(Y0+i).toFixed(1)}" cy="${cy.toFixed(1)}" r="${r.toFixed(1)}"><title>${Y0+i} · ${esc(lab)} ${v}${tr('건','')}${esc(extra)}</title></circle>`;});
+  });
+  svg.innerHTML=g;
+}
+function drawLine(svg,c,key,lo,hi,step,d){
+  const f=frame(svg,40);if(!f.w)return;const s=ser(c.c),Yv=v=>f.B-(v-lo)/(hi-lo)*(f.B-f.T);
+  svg.innerHTML=elig(f,s)+yAxis(f,lo,hi,step,Yv,d)+xAxis(f)+`<path class="ln2" d="${path(s[key],f,Yv)}"/>`;
+}
+let pro=null;
+function profile(id){
+  const c=byId[id],pf=$('#pf');
+  if(!c){pf.innerHTML=`<h2 class="pn">${tr('나라를 찾을 수 없습니다','Country not found')}</h2>`;return;}
+  document.title=nm(c)+' · TJEI';
+  const sp=D.spells[c.c]||[],last=sp[sp.length-1],tot=c.n.T+c.n.TC+c.n.R+c.n.V;
+  const win=c.t0==null?tr('전환기 정의 계기 없음','no transitional-justice window'):`${tr('최초 계기','first window')} ${c.t0}${tr('년','')} (${c.t0===c.t0tr?tr('민주화 이행','democratic transition'):tr('내전 종결','civil-war end')})`;
+  const notes=(NOTES[c.c]||[]).map(n=>n[LANG==='en'?1:0]);
+  if(sp.some(x=>x.lc))notes.push(tr('1970년 이전에 시작된 적격 구간이 있다. 이 구간의 착수 지연과 물결 수는 실제보다 작거나 클 수 있다.','An eligibility spell began before 1970; its delays and wave counts may be under- or overstated.'));
+  if(c.y1<Y1)notes.push(tr(`이 나라의 자료는 ${c.y1}년에 끝난다.`,`Data for this state end in ${c.y1}.`));
+  if(c.R!=null)notes.push(tr(`버티기 기여(TJEI-R)는 ${sgn(c.R)} [${fmt(c.Rlo)}, ${fmt(c.Rhi)}]이다. 147개국 모두 95% 구간이 0을 포함하므로 점추정만 따로 인용하지 않는다.`,`Resilience contribution (TJEI-R): ${sgn(c.R)} [${fmt(c.Rlo)}, ${fmt(c.Rhi)}]. Its 95% interval includes zero for all 147 countries, so the point estimate should not be cited alone.`));
+  if(c.icc[0]>0)notes.push(tr(`국제형사재판소(ICC) 수사 ${c.icc[0]}건, 체포영장 ${c.icc[1]}건이 누적되어 있다. 국가 자신의 노력이 아니어서 노력 점수에는 넣지 않았다.`,`International Criminal Court: ${c.icc[0]} investigation(s) and ${c.icc[1]} warrant(s) to date. Not part of the effort score, as they are not the state's own effort.`));
+  const dl=x=>x==null?'–':x;
+  const combo=x=>x==='NONE'?`<span class="cb">${tr('무조치','none')}</span>`:x.split('+').map(k=>`<span class="cb">${esc(COMBO[k]?COMBO[k][LANG==='en'?1:0]:k)}</span>`).join('');
+  const spRows=sp.map(x=>`<tr><td>${x.s}–${x.e}${x.lc?' *':''}</td><td>${combo(x.combo)}</td><td>${dl(x.dT)} / ${dl(x.dC)} / ${dl(x.dR)} / ${dl(x.dV)}</td><td>${x.wn}${x.gap!=null?` <span class="small">(${tr('최장 공백','max gap')} ${x.gap})</span>`:''}</td><td>${x.val==null?'–':sgn(x.val)}</td><td>${fmt(x.dom)}</td><td>${fmt(x.ash)}</td><td>${fmt(x.rep)}</td></tr>`).join('');
+  pf.innerHTML=`<p class="small kick">${tr('나라 기록','Country file')} · ${esc(c.iso3)} · COW ${c.c}</p>
+  <h2 class="pn">${esc(nm(c))}<span class="alt">${esc(LANG==='en'?c.ko:c.en)}</span></h2>
+  <p class="pm">${chip(c.st)}<span>${c.y1}${tr('년 기준',' status')}</span><span>${esc(win)}</span><span>${tr('자료','data')} ${c.y0}–${c.y1}</span></p>
+  ${c.names?`<p class="per">${c.names.map(p=>`${p[0]}–${p[1]} ${esc(LANG==='en'?p[3]:p[2])}`).join(' · ')}</p>`:''}
+  <div class="tiles">
+   <div class="tile"><span class="tl">${tr('노력 점수','Effort score')} · ${c.y1}</span><span class="tv">${fmt(c.th)}</span><span class="small">90% [${fmt(c.lo)}, ${fmt(c.hi)}]${c.pct!=null?' · '+tr('적격국 중 백분위 ','percentile among eligible ')+Math.round(c.pct):''}</span></div>
+   <div class="tile"><span class="tl">${tr('누적 조치','Measures')} · ${c.y0}–${c.y1}</span><span class="tv">${tot}${tr('건','')}</span><span class="small">${tr('재판','trials')} ${c.n.T} · ${tr('진실위','truth comm.')} ${c.n.TC} · ${tr('배상','reparations')} ${c.n.R} · ${tr('공직 배제','vetting')} ${c.n.V}</span></div>
+   <div class="tile"><span class="tl">${tr('민주주의 기여','Democracy contribution')} (TJEI-L)</span><span class="tv">${c.L==null?'–':sgn(c.L,2)}</span><span class="small">${c.L==null?tr('적격 기간이 없어 정의되지 않음','undefined: never eligible'):`95% [${fmt(c.Llo,2)}, ${fmt(c.Lhi,2)}]${zero(c.Llo,c.Lhi)?' · '+tr('0과 구분되지 않음','not distinguishable from zero'):''}`}</span></div>
+   <div class="tile"><span class="tl">${tr('물결','Waves')}</span><span class="tv">${last?last.wn+tr('회',''):'–'}</span><span class="small">${last?tr(`최근 적격 구간 ${last.s}–${last.e}`,`latest spell ${last.s}–${last.e}`):tr('적격 구간 없음','no eligibility spell')}</span></div>
+  </div>
+  <figure class="pfig"><figcaption><b>${tr('노력 점수의 흐름','Effort score over time')}</b><span class="small">${tr('선: 노력 점수 · 띠: 90% 구간 · 회색 바탕: 적격 기간 · 점선: 그해 적격국 중앙값','line: effort score · band: 90% interval · shading: eligible years · dashed: median of eligible countries that year')}</span></figcaption><div class="fig" style="min-height:260px"><svg id="ch1" role="img" aria-label="${esc(tr('노력 점수 추이','Effort score trend'))}"></svg></div></figure>
+  <figure class="pfig"><figcaption><b>${tr('조치 연표','Measures by year')}</b><span class="small">${tr('점 크기는 그해 건수 · 파랑은 응보(재판·공직 배제), 초록은 회복(진실위·배상), 적갈색은 사면, 회색은 외국·국제 재판 · 점에 올리면 건수가 보인다','dot size = count that year · blue: retributive (trials, vetting) · green: restorative (truth commissions, reparations) · rust: amnesties · grey: foreign and international trials · hover for counts')}</span></figcaption><div class="fig" style="min-height:250px"><svg id="ch2" role="img" aria-label="${esc(tr('연도별 조치','Measures by year'))}"></svg></div></figure>
+  <div class="two">
+   <figure class="pfig"><figcaption><b>${tr('자유민주주의 지수','Liberal democracy index')}</b><span class="small">V-Dem v15 · 0–1</span></figcaption><div class="fig" style="min-height:180px"><svg id="ch3"></svg></div></figure>
+   <figure class="pfig"><figcaption><b>${tr('인권 보호 점수','Human rights protection')}</b><span class="small">Fariss v4.01 · ${tr('높을수록 보호 · 2019년까지','higher = more protection · to 2019')}</span></figcaption><div class="fig" style="min-height:180px"><svg id="ch4"></svg></div></figure>
+  </div>
+  <h3>${tr('적격 구간','Eligibility spells')}</h3>
+  ${sp.length?`<div class="scroll"><table class="sp stack"><thead><tr><th>${tr('기간','Spell')}</th><th>${tr('사용한 조치','Measures used')}</th><th>${tr('첫 시행까지(년): 재판 / 진실위 / 배상 / 공직 배제','Years to first: trials / truth comm. / reparations / vetting')}</th><th>${tr('물결','Waves')}</th><th>${tr('성향(−1 회복 ~ +1 응보)','Valence (−1 restorative to +1 retributive)')}</th><th>${tr('국내 주도성','Domestic ownership')}</th><th>${tr('활동 연도 비율','Share of active years')}</th><th>${tr('이행 전 10년 인권 최저점','Lowest rights score, prior 10 yrs')}</th></tr></thead><tbody>${spRows}</tbody></table></div><p class="small">${sp.some(x=>x.lc)?tr('* 1970년 이전에 시작된 구간 · ','* spell began before 1970 · '):''}${tr('인권 최저점은 Fariss 점수','lowest rights score uses Fariss')}</p>`:`<p class="small">${tr('1970–2024년에 적격 구간이 없다.','No eligibility spell in 1970–2024.')}</p>`}
+  ${notes.length?`<h3>${tr('읽을 때 참고','Notes')}</h3><ul class="notes">${notes.map(n=>`<li>${esc(n)}</li>`).join('')}</ul>`:''}
+  <div class="pact"><button class="btn" id="pcopy">${tr('이 나라 연도별 자료 복사 (TSV)','Copy yearly data (TSV)')}</button><span class="small" id="pmsg" aria-live="polite"></span></div>`;
+  const draw=()=>{drawTheta($('#ch1'),c);drawEvents($('#ch2'),c);drawLine($('#ch3'),c,'ld',0,1,.5,1);drawLine($('#ch4'),c,'fa',-3.5,5.5,2,0);};
+  if(pro)pro.disconnect();pro=new ResizeObserver(draw);for(const id of ['#ch1','#ch2','#ch3','#ch4'])pro.observe($(id));draw();
+  $('#pcopy').addEventListener('click',()=>{const s=ser(c.c),v=x=>x==null?'':x;const rows=['year\tcountry\tstatus\ttheta_drift\ttheta_lo90\ttheta_hi90\ttheta_pct_year\ttrials_tj\ttc_new\trep_new\tvet_new\tamnesty\tamnesty_hrv\ttrials_foreign\ttrials_intl\ttjei_L_cum\tL_lo95\tL_hi95\twaves_sofar\tv2x_libdem\tfariss_theta'];
+    for(let i=0;i<N;i++){if(s.st[i]==null)continue;rows.push([Y0+i,LANG==='en'?nameAt(c,Y0+i):c.en,['ineligible','silent','active'][s.st[i]],v(s.th[i]),v(s.lo[i]),v(s.hi[i]),v(s.pct[i]),v(s.T[i]),v(s.TC[i]),v(s.R[i]),v(s.V[i]),v(s.A[i]),v(s.AH[i]),v(s.F[i]),v(s.I[i]),v(s.L[i]),v(s.Llo[i]),v(s.Lhi[i]),v(s.w[i]),v(s.ld[i]),v(s.fa[i])].join('\t'));}
+    copyText(rows.join('\n'),$('#pmsg'));});
+}
+function route(){
+  const h=decodeURIComponent(location.hash.slice(1)),isC=h.startsWith('country-');
+  $('#profile').hidden=!isC;for(const id of ['map','countries','method','sources'])$('#'+id).hidden=isC;
+  if(isC){if(D)profile(h.slice(8));else $('#pf').innerHTML=`<p class="small">${tr('불러오는 중','Loading')}</p>`;window.scrollTo(0,0);}
+  else{document.title=tr('TJEI 전환기 정의 세계 지도','TJEI Transitional Justice World Map');if(pro){pro.disconnect();pro=null;}const el=h&&document.getElementById(h);if(el)el.scrollIntoView();if(D)drawStrip();}
+}
+function fillControls(){
+  $('#treg').innerHTML=REGS.map(([v,a,b])=>`<option value="${v}">${esc(tr(a,b))}</option>`).join('');
+  $('#tst').innerHTML=STS.map(([v,a,b])=>`<option value="${v}">${esc(tr(a,b))}</option>`).join('');
+  $('#qlist').innerHTML=D.countries.map(c=>`<option value="${esc(nm(c))}">`).join('');
+}
+function setLang(l){
+  const rg=$('#treg').value,st=$('#tst').value;LANG=l;
+  document.documentElement.classList.toggle('en',l==='en');document.documentElement.lang=l;
+  try{localStorage.setItem('tjei-lang',l);}catch(e){}
+  $('#lk').setAttribute('aria-pressed',l==='ko');$('#le').setAttribute('aria-pressed',l==='en');
+  if(D){fillControls();$('#treg').value=rg||'all';$('#tst').value=st||'all';paint();table();route();}
+}
+function init(){
+  for(const f of W.f)FM[f.id]=f;
+  for(const c of D.countries){byC[c.c]=c;byId[c.id]=c;if(c.fid)byFid[c.fid]=c;}
+  for(let i=0;i<N;i++){const v=[];for(const c of D.countries){const s=ser(c.c);if(s.st[i]>0&&s.th[i]!=null)v.push(s.th[i]);}v.sort((a,b)=>a-b);const m=v.length>>1;MED[i]=v.length?(v.length%2?v[m]:(v[m-1]+v[m])/2):null;}
+  $('#load').remove();buildMap();fillControls();paint();table();route();
+}
+
+$('#lk').addEventListener('click',()=>setLang('ko'));$('#le').addEventListener('click',()=>setLang('en'));
+$('#lk').setAttribute('aria-pressed',LANG==='ko');$('#le').setAttribute('aria-pressed',LANG==='en');
+for(const b of $$('[data-layer]'))b.addEventListener('click',()=>{layer=b.dataset.layer;for(const x of $$('[data-layer]'))x.setAttribute('aria-pressed',x===b);for(const p of $$('[data-desc]'))p.hidden=p.dataset.desc!==layer;if(D)paint();});
+for(const b of $$('[data-reg]'))b.addEventListener('click',()=>{if(W)zoom(b.dataset.reg);});
+$('#year').addEventListener('input',e=>setYear(+e.target.value));
+$('#strip').addEventListener('click',e=>{const r=e.currentTarget.getBoundingClientRect();setYear(Y0+Math.round((e.clientX-r.left-9)/(r.width-18)*(N-1)));});
+$('#play').addEventListener('click',()=>{if(playT){stopPlay();return;}if(!D)return;if(year>=Y1)setYear(Y0);$('#playic').setAttribute('d','M4 2.5h3v11H4zM9 2.5h3v11H9z');playT=setInterval(()=>{if(year>=Y1){stopPlay();return;}setYear(year+1);},330);});
+const msvg=$('#mapsvg');
+msvg.addEventListener('pointerdown',e=>{lastPtr=e.pointerType;});
+msvg.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||pinned||!D)return;const el=e.target.closest('.c');if(!el){$('#tip').hidden=true;return;}showTip(el.dataset.f,e.clientX,e.clientY,false);});
+msvg.addEventListener('pointerleave',()=>{if(!pinned)$('#tip').hidden=true;});
+msvg.addEventListener('click',e=>{if(!D)return;const el=e.target.closest('.c');if(!el){pinned=false;$('#tip').hidden=true;return;}
+  if(lastPtr==='mouse'){const t=targetOf(el.dataset.f);if(t)location.hash='country-'+t;}else{pinned=true;showTip(el.dataset.f,e.clientX,e.clientY,true);}});
+document.addEventListener('click',e=>{if(pinned&&!e.target.closest('#tip')&&!e.target.closest('#mapsvg')){pinned=false;$('#tip').hidden=true;}});
+$('#q').addEventListener('change',e=>{if(!D)return;const q=e.target.value.trim().toLowerCase();const c=D.countries.find(x=>x.ko.toLowerCase()===q||x.en.toLowerCase()===q);if(c){location.hash='country-'+c.id;e.target.value='';}});
+$('#tq').addEventListener('input',()=>D&&table());$('#treg').addEventListener('change',()=>D&&table());$('#tst').addEventListener('change',()=>D&&table());
+$('#tbl').addEventListener('click',e=>{const b=e.target.closest('th button');if(b){const k=b.dataset.k;if(k===sortK)sortD=-sortD;else{sortK=k;sortD=k==='name'?1:-1;}table();return;}const tr_=e.target.closest('tbody tr');if(tr_&&!e.target.closest('a'))location.hash='country-'+tr_.dataset.id;});
+$('#tcopy').addEventListener('click',()=>D&&copyText(tsvTable(),$('#tmsg')));
+addEventListener('hashchange',route);
+const sro=new ResizeObserver(()=>drawStrip());sro.observe($('#strip'));
+
+async function getJSON(url,onp){
+  const r=await fetch(url);if(!r.ok)throw new Error(url+' '+r.status);
+  if(!r.body||!r.body.getReader)return r.json();
+  const rd=r.body.getReader(),parts=[];let n=0;
+  for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);n+=value.length;onp(n);}
+  const b=new Uint8Array(n);let o=0;for(const p of parts){b.set(p,o);o+=p.length;}
+  return JSON.parse(new TextDecoder().decode(b));
+}
+const got={w:0,d:0};const prog=()=>{const l=$('#load');if(l)l.textContent=tr('지도와 자료를 불러오는 중','Loading map and data')+` · ${Math.round((got.w+got.d)/1024)} KB`;};
+Promise.all([getJSON('data/world.json',n=>{got.w=n;prog();}),getJSON('data/tjei.json',n=>{got.d=n;prog();})])
+ .then(([w,d])=>{W=w;D=d;init();})
+ .catch(err=>{const l=$('#load');if(l)l.textContent=tr('자료를 불러오지 못했습니다: ','Could not load data: ')+err.message;});
+}
+</script>
+</body>
+</html>
