@@ -4,7 +4,8 @@ Beyond the Disaster Lab의 프로젝트입니다. 『재해연보』 2006–2024
 
 ## 여는 법
 - 이 폴더의 `index.html`을 브라우저로 열면 바로 보입니다(글꼴까지 폴더 안에 있어 인터넷 없이도 그대로 보입니다).
-- 공개하려면 폴더째 GitHub Pages·Netlify 같은 정적 호스팅에 올리면 됩니다. 서버 코드는 없습니다.
+- 공개 주소: https://jsps1017.github.io/btd/natural/ (저장소 `jsps1017/jsps1017.github.io`의 `gh-pages` 브랜치 `btd/natural` 폴더). 이 폴더를 고치면 그곳에도 같은 파일을 올려야 합니다.
+- 다른 곳에 공개하려면 폴더째 GitHub Pages·Netlify 같은 정적 호스팅에 올리면 됩니다. 서버 코드는 없습니다.
 
 ## 화면
 - 지도: 사건×지역 행을 점으로 찍은 지도(연도·유형 거르기)
