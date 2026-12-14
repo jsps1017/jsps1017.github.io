@@ -185,6 +185,14 @@ p{margin:0 0 14px}
 .km-panel .y{font:400 12.5px/1.8 var(--mono);color:var(--faint)}
 .km-panel .kw{color:var(--muted);font-size:13px}
 @media (max-width:560px){.km-c text{font-size:15px}.km-k text{font-size:17px}.km-panel li{grid-template-columns:minmax(0,1fr);gap:0}}
+/* archives */
+.arc-list{display:grid;gap:36px}
+.arc{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:start}
+.arc-img{display:block;width:100%;max-width:100%;height:auto;aspect-ratio:1200/750;object-fit:cover;border:1px solid var(--rule);border-radius:4px;background:var(--panel)}
+.arc-body h3{font-size:19px;margin:0 0 4px}
+.arc-meta{font:400 12.5px/1.6 var(--mono);color:var(--faint);margin:0 0 10px}
+.arc-body p:not(.arc-meta){font-size:15px;line-height:1.7;margin:0}
+@media (max-width:760px){.arc{grid-template-columns:minmax(0,1fr);gap:14px}}
 .hidden{display:none!important}
 
 .list{list-style:none;margin:0;padding:0;display:grid;gap:12px}
@@ -242,6 +250,7 @@ footer{margin-top:88px;padding-top:18px;border-top:1px solid var(--rule);font:40
     <a href="#about"><span class="en">About</span><span class="ko">소개</span></a>
     <a href="#research"><span class="en">Research</span><span class="ko">연구</span></a>
     <a href="#publications"><span class="en">Publications</span><span class="ko">논문·저서</span></a>
+    <a href="#archives"><span class="en">Archives</span><span class="ko">아카이브</span></a>
     <a href="#talks"><span class="en">Presentations</span><span class="ko">학술 발표</span></a>
     <a href="#teaching"><span class="en">Teaching</span><span class="ko">강의</span></a>
     <a href="#grants"><span class="en">Grants &amp; Awards</span><span class="ko">연구비·수상</span></a>
@@ -412,6 +421,39 @@ footer{margin-top:88px;padding-top:18px;border-top:1px solid var(--rule);font:40
   </div>
 </section>
 
+<section id="archives" aria-label="Data archives">
+  <h2><span class="en">Data Archives</span><span class="ko">데이터 아카이브</span></h2>
+  <div class="arc-list">
+    <article class="arc">
+      <img class="arc-img" src="assets/archives/archive-518.jpg" width="1200" height="750" loading="lazy" alt="Main screen of the May 18 historic sites and events archive: a map of Gwangju with sites and events">
+      <div class="arc-body">
+        <h3><span class="en">May 18 Historic Sites and Events Archive</span><span class="ko">5·18 사적지·사건 데이터 아카이브</span></h3>
+        <p class="arc-meta"><span class="en">Demo · data v0.4</span><span class="ko">데모 · 데이터 v0.4</span></p>
+        <p class="en">The 33 designated May 18 historic sites in Gwangju, 22 undesignated sites and 42 events of May 1980, recorded as event-level data following the ACLED codebook with temporal and spatial precision and sources. It adds text mining of press coverage and a prototype of AI-written reports on data updates.</p>
+        <p class="ko">광주시 5·18 사적지 33곳과 미지정 현장 22곳, 1980년 5월의 사건 42건을 ACLED 코드북을 준용한 사건 단위 레코드로 정리하고, 시간·위치 정밀도와 출처를 함께 기록하였다. 언론 기사 텍스트마이닝과 데이터 변경을 정리하는 AI 자동 리포트를 시험하고 있다.</p>
+      </div>
+    </article>
+    <article class="arc">
+      <img class="arc-img" src="assets/archives/archive-tjei.jpg" width="1200" height="750" loading="lazy" alt="World map screen of the TJEI transitional justice archive">
+      <div class="arc-body">
+        <h3><span class="en">TJEI Transitional Justice Archive</span><span class="ko">TJEI 전환기 정의 아카이브</span></h3>
+        <p class="arc-meta"><span class="en">Beta · data v0.95</span><span class="ko">시험판 · 데이터 v0.95</span></p>
+        <p class="en">Transitional trials, truth commissions, reparations and vetting in 201 countries, 1970–2024, at the country-year level. A world map shows each country's eligibility, effort score, cumulative measures and democracy contribution by year, and countries can be compared side by side. Part of the Transitional Justice Efficacy Index (TJEI) project.</p>
+        <p class="ko">1970–2024년 201개국의 전환기 재판, 진실위원회, 배상, 공직 배제를 국가-연도 단위로 모았다. 세계 지도에서 나라별 적격 상태, 노력 점수, 누적 조치, 민주주의 기여를 연도별로 보고 국가끼리 비교할 수 있다. 전환기 정의 효능 지수(TJEI) 연구의 일부이다.</p>
+      </div>
+    </article>
+    <article class="arc">
+      <img class="arc-img" src="assets/archives/archive-disaster.jpg" width="1200" height="750" loading="lazy" alt="Main screen of the natural disaster archive: a map of South Korea with disaster events">
+      <div class="arc-body">
+        <h3><span class="en">Natural Disaster Archive, 2006–2024</span><span class="ko">자연재해 아카이브 2006–2024</span></h3>
+        <p class="arc-meta"><span class="en">Beyond the Disaster Lab</span><span class="ko">Beyond the Disaster Lab</span></p>
+        <p class="en">461 natural disasters drawn from the Korean Disaster Yearbooks (2006–2024 editions), built into 5,642 event–location rows in ACLED format and a province-year panel. It covers disaster maps, provincial damage, press coverage from BIG KINDS news data, and an analysis of disasters and public opinion linked to the Unification Survey.</p>
+        <p class="ko">『재해연보』 2006–2024년판에서 자연재난 461건을 뽑아 사건×지역 5,642행(ACLED 형식)과 시도-연도 패널로 구축하였다. 재난 지도와 시도별 피해, 빅카인즈 기사로 본 언론 보도, 「통일의식조사」와 결합한 재난과 여론 분석을 담았다.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
 <section id="talks" aria-label="Presentations">
   <h2><span class="en">Presentations</span><span class="ko">학술 발표</span></h2>
   <ul class="list">
@@ -468,7 +510,7 @@ footer{margin-top:88px;padding-top:18px;border-top:1px solid var(--rule);font:40
 </section>
 
 <footer>
-  <span class="en">Last updated 2026-11-22</span><span class="ko">최종 수정 2026-11-22</span>
+  <span class="en">Last updated 2026-12-14</span><span class="ko">최종 수정 2026-12-14</span>
 </footer>
 
 </main>
