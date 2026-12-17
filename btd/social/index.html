@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>한국 사회재난 아카이브</title>
+<meta name="claude:search" content="행정안전부 재난연감을 바탕으로 만든 한국 사회재난 사건 아카이브. 사건 하나가 한 행인 ACLED 형식 데이터로 1993~2024년 사회재난의 날짜, 위치 좌표, 인명·재산 피해, 대응 수준을 담고, 지도와 연도별 막대, 사진 카드 목록, 상세 기록으로 탐색한다. 흰 바탕에 검은 글자만 쓴 흑백 화면이고, 화면을 가로지르는 큰 제목 아래 회색 한반도 위에 재난 계열별 색 점이 찍힌 지도가 놓인다. 재난 데이터베이스, 사고 연표, 이벤트 데이터셋, 재난 지도.">
+<link rel="stylesheet" href="lib/leaflet.css">
+<style>
+@font-face{font-family:"Pretendard Variable";src:url(vendor/PretendardVariable.woff2) format("woff2-variations"),url(vendor/PretendardVariable.woff2) format("woff2");font-weight:45 920;font-style:normal;font-display:swap}
+:root{color-scheme:light dark;--sans:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;--bg:light-dark(#ffffff,#000000);--ink:light-dark(#000000,#ffffff);--mute:light-dark(#6e6e6e,#8f8f8f);--line:light-dark(#e2e2e2,#2b2b2b);--rule:light-dark(#000000,#ffffff);--soft:light-dark(#f3f3f3,#141414);--sea:light-dark(#ffffff,#000000);--land:light-dark(#ececec,#1c1c1c);--mapline:light-dark(#ffffff,#000000);--f1:light-dark(#f47230,#e76624);--f2:light-dark(#257de0,#338ced);--f3:light-dark(#00b894,#00a888);--f4:light-dark(#3d3d3d,#c2c2c2)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.65 var(--sans);overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-feature-settings:"ss06"}
+h1,h2,h3{font-weight:800;letter-spacing:-.025em;line-height:1.15;margin:0}
+a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}
+button,select,input{font:inherit;color:inherit}
+.wrap{max-width:1320px;margin:0 auto;padding:0 24px}
+.num{font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+::selection{background:var(--ink);color:var(--bg)}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media(max-width:600px){.wrap{padding:0 16px}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:1000;background:var(--bg);border-bottom:1px solid var(--rule)}
+.top .wrap{display:flex;align-items:center;gap:0 18px;min-height:56px;flex-wrap:wrap}
+.brand{font-weight:900;font-size:17px;letter-spacing:-.045em;text-decoration:none;margin-right:auto;white-space:nowrap}
+.brand small{font-weight:500;font-size:13px;letter-spacing:0;color:var(--mute);margin-left:10px}
+.tabs{display:flex;gap:2px}
+.tabs a{text-decoration:none;padding:10px;font-weight:600;font-size:15px;min-height:44px;display:inline-flex;align-items:center;text-underline-offset:7px;white-space:nowrap}
+.tabs a:hover{text-decoration:underline}
+.tabs a[aria-current=page]{text-decoration:underline;text-decoration-thickness:2px}
+@media(max-width:600px){.top .wrap{gap:0 12px;padding-bottom:2px}.tabs{margin-inline:-8px}.tabs a{padding:8px}}
+</style>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#map">사회재난 아카이브<small>재난연감 1993–2024</small></a>
+  <nav class="tabs" aria-label="보기">
+    <a href="#map" data-v="map">지도</a>
+    <a href="#list" data-v="list">재난 목록</a>
+    <a href="#about" data-v="about">자료·방법</a>
+  </nav>
+</div></header>
+
+<style>
+.lead{padding:clamp(28px,5vw,64px) 0 0}
+.lead .wrap{container-type:inline-size}
+.lead h1{font-size:min(14.8cqw,192px);font-weight:900;letter-spacing:-.06em;line-height:.9;margin-left:-.05em}
+.lead[data-v=list] h1,.lead[data-v=about] h1{font-size:clamp(40px,6.2vw,84px);letter-spacing:-.055em;line-height:.95;margin-left:-.03em}
+.lead[data-v=about]{padding-bottom:clamp(20px,3vw,32px);border-bottom:1px solid var(--rule)}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-top:clamp(28px,4.4vw,56px);border-top:1px solid var(--rule)}
+.figs div{padding:12px 16px 18px;border-left:1px solid var(--line)}
+.figs div:first-child{border-left:0;padding-left:0}
+.figs b{display:block;font-weight:800;font-size:clamp(24px,2.6vw,32px);line-height:1.1;letter-spacing:-.035em}
+.figs span{display:block;margin-top:4px;font-size:13px;color:var(--mute)}
+@media(max-width:600px){.lead h1{font-size:29.5cqw;line-height:.92}.figs{grid-template-columns:1fr 1fr}.figs div{padding:10px 12px 14px;border-top:1px solid var(--line)}.figs div:nth-child(odd){border-left:0;padding-left:0}.figs div:nth-child(-n+2){border-top:0}}
+</style>
+<section class="lead" id="lead" data-v="map"><div class="wrap">
+  <h1 id="headline">사회재난 아카이브</h1>
+  <div class="figs" id="figs" aria-live="polite"></div>
+</div></section>
+
+<style>
+.filters{background:var(--bg);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin-top:clamp(16px,2.4vw,28px)}
+.filters .wrap{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding-block:10px}
+.filters label{font-size:14px;color:var(--mute);display:flex;align-items:center;gap:6px;white-space:nowrap;max-width:100%}
+select,input[type=search]{min-height:44px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:0;padding:6px 10px;font-size:16px}
+.filters input[type=search]{flex:1 1 200px;max-width:280px}
+input[type=checkbox]{accent-color:var(--ink);width:18px;height:18px;margin:0}
+.chips{display:flex;flex-wrap:nowrap;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin;-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 56px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 56px),transparent)}
+.chips.end{-webkit-mask-image:none;mask-image:none}
+.chip{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:6px 12px;border:1px solid var(--ink);border-radius:0;background:var(--bg);cursor:pointer;font-size:14px;font-weight:600}
+.chip:hover{background:var(--soft)}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.chip i{width:10px;height:10px;border-radius:50%;flex:none}
+.chip[aria-pressed=true] i{box-shadow:0 0 0 1.5px var(--bg)}
+.chip span{color:var(--mute);font-size:13px;font-weight:500}
+.chip[aria-pressed=true] span{color:inherit}
+.fmore{width:100%}
+.count{margin-left:auto;font-size:14px;color:var(--mute)}
+.reset{border:0;background:none;font-weight:700;font-size:15px;cursor:pointer;min-height:44px;padding:0 6px;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:600px){.filters input[type=search]{flex-basis:100%;max-width:none}}
+</style>
+<div class="filters" id="filters"><div class="wrap">
+  <label>기간 <select id="y0" aria-label="시작 연도"></select> – <select id="y1" aria-label="끝 연도"></select></label>
+  <label>수록 기준 <select id="bs"><option value="">전체</option><option value="hq">대책본부 운영 사회재난(1995~2024)</option><option value="log">주요 사고 일지(1993~2006)</option><option value="core">공통 기준: 사망·실종 7명 이상(1993~2024)</option></select></label>
+  <label>대응 수준 <select id="lv"><option value="">전체</option><option value="중대본">중앙재난안전대책본부</option><option value="중수본">중앙사고수습본부·부처 사고대책본부</option><option value="시·도">시·도 대책본부</option><option value="시·군·구">시·군·구 대책본부</option><option value="-">대책본부 기록 없음</option></select></label>
+  <input type="search" id="q" placeholder="재난명·지역 검색" aria-label="재난명·지역 검색">
+  <label><input type="checkbox" id="ph"> 사진 있는 사건만</label>
+  <button class="reset" id="reset" type="button">필터 초기화</button>
+  <span class="count num" id="count"></span>
+  <div class="fmore"><div class="chips" id="types" role="group" aria-label="재난 유형"></div></div>
+</div></div>
+
+<style>
+.mapzone{display:grid;grid-template-columns:minmax(0,1fr) 340px;border-bottom:1px solid var(--rule);isolation:isolate}
+#mapc{height:min(72vh,720px);min-height:460px;background:var(--sea)}
+.side{padding:20px 24px 20px 20px;border-left:1px solid var(--rule);display:flex;flex-direction:column;gap:24px;max-height:min(72vh,720px);min-height:460px;overflow:auto}
+.side h2{font-size:15px;letter-spacing:-.01em;margin-bottom:10px}
+.legend{display:grid;gap:6px;font-size:14px}
+.legend .r{display:flex;align-items:center;gap:8px}
+.legend .r i{width:12px;height:12px;border-radius:50%;flex:none}
+.legend .r span{margin-left:auto;color:var(--mute);font-size:13px}
+.sz{display:flex;align-items:flex-end;gap:14px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
+.sz span{display:inline-flex;flex-direction:column;align-items:center;gap:3px;line-height:1.2}
+.sz em{display:block;border-radius:50%;border:1.5px solid var(--ink)}
+.toplist{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+.toplist a{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;text-decoration:none;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:1.35}
+.toplist a:hover span{text-decoration:underline}
+.toplist i{width:10px;height:10px;border-radius:50%}
+.toplist small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
+.toplist b{font-size:15px}
+.note{color:var(--mute);font-size:14px;margin:0}
+.note button{border:0;background:none;padding:0;font-weight:700;cursor:pointer;text-decoration:underline;text-underline-offset:4px;color:var(--ink);min-height:32px}
+.leaflet-container{background:var(--sea);font:14px/1.45 var(--sans)}
+.land{fill:var(--land);fill-opacity:1;stroke:var(--mapline);stroke-width:.5}
+.sido{fill:none;stroke:var(--mapline);stroke-width:1.6}
+.mk{stroke:var(--bg);stroke-width:1.5;fill-opacity:.85}
+.mk.f1{fill:var(--f1)}.mk.f2{fill:var(--f2)}.mk.f3{fill:var(--f3)}.mk.f4{fill:var(--f4)}
+.mk:hover{fill-opacity:1;stroke:var(--ink)}
+.leaflet-tooltip{background:var(--bg);color:var(--ink);border:1px solid var(--ink);border-radius:0;box-shadow:none;font-size:14px;line-height:1.45;padding:7px 10px}
+.leaflet-tooltip-top:before{border-top-color:var(--ink)}
+.leaflet-bar,.leaflet-touch .leaflet-bar{border:1px solid var(--ink);border-radius:0;box-shadow:none;background-clip:border-box}
+.leaflet-bar a,.leaflet-touch .leaflet-bar a,.leaflet-touch .leaflet-bar a:first-child,.leaflet-touch .leaflet-bar a:last-child{background:var(--bg);color:var(--ink);border-radius:0;border-bottom-color:var(--ink)}
+.leaflet-bar a:hover,.leaflet-bar a:focus{background:var(--ink);color:var(--bg)}
+.leaflet-control-attribution{background:var(--bg)!important;color:var(--mute)!important;font-size:13px}
+@media(max-width:900px){.mapzone{grid-template-columns:minmax(0,1fr)}.side{border-left:0;border-top:1px solid var(--rule);max-height:none;min-height:0;padding:20px 24px}#mapc{height:62vh;min-height:380px}}
+@media(max-width:600px){.side{padding:20px 16px}}
+</style>
+<main>
+<section class="view" id="mapv">
+  <div class="mapzone">
+    <div id="mapc" role="img" aria-label="사회재난 발생 위치 지도"></div>
+    <aside class="side" aria-label="지도 범례와 요약">
+      <div><h2>재난 계열</h2><div class="legend" id="legend"></div><div class="sz" id="sz"></div></div>
+      <div><h2>인명 피해가 컸던 사건</h2><ol class="toplist" id="toplist"></ol></div>
+      <p class="note" id="offmap"></p>
+    </aside>
+  </div>
+
+<style>
+.tl{padding-block:36px 48px}
+.tl .hd{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:baseline;justify-content:space-between}
+.tl h2{font-size:22px;letter-spacing:-.03em}
+.lg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--mute)}
+.lg span{display:inline-flex;align-items:center;gap:6px}
+.lg i{width:12px;height:12px;display:block}
+.tl p{color:var(--mute);margin:8px 0 18px;font-size:14px;max-width:90ch}
+.bars{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);align-items:end;gap:4px;height:200px;border-bottom:1px solid var(--ink);position:relative}
+.bar{display:flex;flex-direction:column-reverse;gap:2px;height:100%;justify-content:flex-start;cursor:pointer;border:0;background:none;padding:0;position:relative}
+.bar s{display:block;text-decoration:none}
+.bar s.f1{background:var(--f1)}.bar s.f2{background:var(--f2)}.bar s.f3{background:var(--f3)}.bar s.f4{background:var(--f4)}
+.bar:hover s{opacity:.72}
+.bar[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:3px}
+.bar .n{position:absolute;left:-4px;right:-4px;text-align:center;font-size:13px;color:var(--mute)}
+.yrs{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;font-size:13px;color:var(--mute);text-align:center;margin-top:6px}
+.yrs span{white-space:nowrap}
+.eras{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;font-size:13px;color:var(--mute);margin-bottom:8px}
+.eras span{border-bottom:1px solid var(--line);padding-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.eras span:empty{border-bottom:0}
+#eras{margin-bottom:3px}
+.gap{grid-column:span 1;align-self:stretch;background:repeating-linear-gradient(135deg,transparent 0 6px,color-mix(in srgb,var(--mute) 24%,transparent) 6px 7px)}
+.tip{position:fixed;z-index:2000;pointer-events:none;background:var(--bg);color:var(--ink);border:1px solid var(--ink);padding:8px 11px;font-size:13px;line-height:1.5;display:none;max-width:260px}
+details.tv{margin-top:16px}
+details.tv summary{cursor:pointer;font-size:14px;color:var(--mute);min-height:44px;display:flex;align-items:center}
+details.tv summary:hover{color:var(--ink)}
+table.t{border-collapse:collapse;width:100%;font-size:14px}
+table.t th,table.t td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+table.t th:first-child,table.t td:first-child{text-align:left}
+table.t th{font-weight:700;box-shadow:inset 0 -1px 0 var(--rule)}
+@media(max-width:700px){.bars,.yrs,.eras{gap:2px}.bar .n{display:none}.yrs .edge{visibility:hidden}}
+</style>
+  <div class="wrap tl">
+    <div class="hd">
+      <h2 id="tlh">연도별 사건 수</h2>
+      <div class="lg" aria-hidden="true"><span><i style="background:var(--f1)"></i>화재·폭발</span><span><i style="background:var(--f2)"></i>수상·교통</span><span><i style="background:var(--f3)"></i>붕괴·산업·화학</span><span><i style="background:var(--f4)"></i>기타</span></div>
+    </div>
+    <p id="tlp">막대를 누르면 그해 사건만 봅니다.</p>
+    <div class="eras" id="eras" aria-hidden="true"></div>
+    <div class="eras" id="eras2" aria-hidden="true"></div>
+    <div class="bars" id="bars"></div>
+    <div class="yrs num" id="yrs"></div>
+    <details class="tv"><summary>표로 보기</summary><div class="scroll"><table class="t num" id="tvt"></table></div></details>
+  </div>
+</section>
+
+<style>
+#listv .wrap{padding-block:24px 64px}
+.lhead{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:24px}
+.lhead h2{font-size:17px}
+.lhead label{font-size:14px;color:var(--mute);display:flex;align-items:center;gap:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:44px 20px}
+.card{display:flex;flex-direction:column;text-align:left;border:0;padding:0;background:var(--bg);cursor:pointer;width:100%}
+.card:hover h3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.card .ph{aspect-ratio:4/3;background:var(--soft);position:relative;overflow:hidden;width:100%}
+.card .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.card .tag{position:absolute;left:0;top:0;background:var(--ink);color:var(--bg);font-size:13px;font-weight:600;padding:4px 8px}
+.noph{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:14px;color:var(--mute);font-size:13px;line-height:1.45}
+.noph svg{position:absolute;right:14px;top:14px;width:56px;height:56px}
+.card .bd{padding:12px 0 0;display:flex;flex-direction:column;gap:6px;flex:1;width:100%}
+.card .meta{display:flex;gap:4px 10px;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--mute)}
+.hz{display:inline-flex;align-items:center;gap:6px;color:var(--ink)}
+.hz i{width:10px;height:10px;border-radius:50%;flex:none}
+.card h3{font-size:17px;letter-spacing:-.02em;line-height:1.3}
+.card .loc{font-size:14px;color:var(--mute)}
+.cf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:auto;padding-top:8px;border-top:1px solid var(--line)}
+.cf b{display:block;font-size:15px;font-weight:700}
+.cf span{font-size:13px;color:var(--mute)}
+.cs{margin-top:auto;padding-top:8px;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
+.more{display:block;margin:48px auto 0;min-height:48px;padding:12px 32px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer;font-weight:700}
+.more:hover{background:var(--bg);color:var(--ink)}
+.empty{padding:40px 0;color:var(--mute)}
+</style>
+<section class="view" id="listv" hidden>
+  <div class="wrap">
+    <div class="lhead"><h2 id="lh">사건</h2>
+      <label>정렬 <select id="sort"><option value="photo">대표 사진이 있는 사건 먼저</option><option value="new">최근 사건부터</option><option value="old">오래된 사건부터</option><option value="dead">사망·실종 많은 순</option></select></label>
+    </div>
+    <div class="grid" id="grid"></div>
+    <button class="more" id="more" type="button" hidden>더 보기</button>
+  </div>
+</section>
+
+<style>
+#aboutv .wrap{padding-block:36px 72px}
+#aboutc{max-width:920px}
+#aboutv h2{font-size:24px;letter-spacing:-.03em;margin:48px 0 12px}
+#aboutv h2:first-child{margin-top:0}
+#aboutv h3{font-size:18px;margin:28px 0 8px}
+#aboutv p,#aboutv li{max-width:72ch;line-height:1.8}
+#aboutv table{border-collapse:collapse;width:100%;font-size:14px}
+#aboutv th,#aboutv td{border-bottom:1px solid var(--line);padding:8px 10px 8px 0;text-align:left;vertical-align:top}
+#aboutv th{font-weight:700;white-space:nowrap;box-shadow:inset 0 -1px 0 var(--rule)}
+.dl{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.dl a,.dl button{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--ink);border-radius:0;background:var(--bg);text-decoration:none;font-weight:700;font-size:15px;cursor:pointer}
+.dl a:hover,.dl button:hover{background:var(--ink);color:var(--bg)}
+.dl a.pri{background:var(--ink);color:var(--bg)}
+.dl a.pri:hover{background:var(--bg);color:var(--ink)}
+code{font-size:.9em;background:var(--soft);padding:1px 5px}
+</style>
+<section class="view" id="aboutv" hidden>
+  <div class="wrap"><div id="aboutc"></div></div>
+</section>
+</main>
+
+<style>
+dialog#dlg{border:1px solid var(--rule);padding:0;border-radius:0;width:min(960px,calc(100% - 24px));max-height:calc(100vh - 32px);background:var(--bg);color:var(--ink);box-shadow:none}
+dialog#dlg::backdrop{background:rgb(0 0 0/.6)}
+.dh{display:flex;gap:16px;align-items:flex-start;justify-content:space-between;padding:20px 24px 16px;position:sticky;top:0;background:var(--bg);z-index:2;border-bottom:1px solid var(--rule)}
+.dh h2{font-size:clamp(28px,4vw,48px);font-weight:900;letter-spacing:-.05em;line-height:1.02;text-wrap:balance}
+.dh .meta{color:var(--mute);font-size:14px;margin-top:10px}
+.x{flex:none;width:44px;height:44px;border:1px solid var(--ink);border-radius:0;background:var(--bg);cursor:pointer;font-size:22px;line-height:1}
+.x:hover{background:var(--ink);color:var(--bg)}
+.gal{margin:20px 24px 0}
+.gtrack{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px}
+.gtrack figure{flex:0 0 100%;margin:0;scroll-snap-align:start;min-width:0}
+.gtrack img{width:100%;max-height:60vh;object-fit:contain;background:var(--soft);display:block}
+.gtrack figcaption{font-size:13px;color:var(--mute);padding:8px 0 0}
+.gnav{display:flex;gap:6px;justify-content:flex-end;margin-top:8px}
+.gnav button{width:44px;height:44px;border:1px solid var(--ink);border-radius:0;background:var(--bg);cursor:pointer;font-size:20px}
+.gnav button:hover{background:var(--ink);color:var(--bg)}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:20px 24px 0;border-top:1px solid var(--rule)}
+.facts div{padding:10px 14px 12px;border-left:1px solid var(--line)}
+.facts div:first-child{border-left:0;padding-left:0}
+.facts b{display:block;font-size:26px;font-weight:800;letter-spacing:-.03em}
+.facts span{font-size:13px;color:var(--mute)}
+.dl2{margin:20px 24px 22px;display:grid;grid-template-columns:10em minmax(0,1fr);font-size:15px;border-top:1px solid var(--rule)}
+.dl2 dt{color:var(--mute);padding:9px 12px 9px 0;border-bottom:1px solid var(--line)}
+.dl2 dd{margin:0;padding:9px 0;border-bottom:1px solid var(--line)}
+.dact{display:flex;gap:8px;flex-wrap:wrap;margin:0 24px 24px}
+.dact button{min-height:44px;padding:0 16px;border:1px solid var(--ink);border-radius:0;background:var(--bg);font-weight:700;cursor:pointer}
+.dact button:hover{background:var(--ink);color:var(--bg)}
+@media(max-width:600px){.dh{padding:16px}.gal,.facts,.dl2,.dact{margin-inline:16px}.facts{grid-template-columns:1fr 1fr}.facts div:nth-child(odd){border-left:0;padding-left:0}.facts div:nth-child(n+3){border-top:1px solid var(--line)}.dl2{grid-template-columns:minmax(0,1fr)}.dl2 dt{border-bottom:0;padding-bottom:0}}
+</style>
+<dialog id="dlg" aria-labelledby="dtitle"><div id="dbody"></div></dialog>
+<div class="tip" id="tip" role="tooltip"></div>
+
+<style>
+.ft{border-top:1px solid var(--rule);color:var(--mute);font-size:13px}
+.ft .wrap{padding-block:24px 40px;display:flex;flex-wrap:wrap;gap:8px 24px}
+</style>
+<footer class="ft"><div class="wrap">
+  <span>원천: 행정안전부 『재난연감』 2002·2003·2004·2006·2016~2024년판(1995~2005년 대책본부 표 단독 사건 13건의 인명 피해는 당시 보도로 보완) · 사진 권리는 행정안전부와 각 제공 기관</span>
+  <span>행정구역 경계: 통계청 SGIS 기반 vuski/admdongkor (CC BY 4.0)</span>
+  <span>지오코딩 일부: © OpenStreetMap contributors (Nominatim)</span>
+  <span>글꼴: Pretendard (SIL OFL 1.1)</span>
+</div></footer>
+
+<script src="lib/leaflet.js"></script>
+<script src="data/korea_geo.js"></script>
+<script src="data/events.js"></script>
+<script>
+{
+const D=window.KSD||{events:[],meta:{}};
+const EV=D.events, META=D.meta||{};
+const FAM={'화재·폭발':'f1','수상·교통':'f2','붕괴·산업·화학':'f3','기타':'f4'};
+const TYPES=META.types||[];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>n==null?'–':Number(n).toLocaleString('ko-KR');
+const famOf=t=>(TYPES.find(x=>x.name===t)||{}).family||'기타';
+const fcls=t=>FAM[famOf(t)]||'f4';
+const years=[...new Set(EV.map(e=>e.year))].sort((a,b)=>a-b);
+const yMin=years[0]||2007, yMax=years[years.length-1]||2024;
+const st={y0:yMin,y1:yMax,types:new Set(),lv:'',bs:'',q:'',ph:false,sort:'photo',shown:24,yr:null};
+
+/* ---------- filters ---------- */
+for(const id of ['y0','y1']){const s=$('#'+id);for(let y=yMin;y<=yMax;y++){const o=document.createElement('option');o.value=y;o.textContent=y;s.append(o)}}
+$('#y0').value=yMin;$('#y1').value=yMax;
+const typesEl=$('#types');
+typesEl.innerHTML=TYPES.map(t=>`<button type="button" class="chip" aria-pressed="false" data-t="${esc(t.name)}"><i style="background:var(--${FAM[t.family]||'f4'})"></i>${esc(t.name)} <span class="num" data-n="${esc(t.name)}"></span></button>`).join('');
+typesEl.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const t=b.dataset.t;st.types.has(t)?st.types.delete(t):st.types.add(t);b.setAttribute('aria-pressed',st.types.has(t));st.shown=24;render()});
+$('#y0').addEventListener('change',e=>{st.y0=+e.target.value;if(st.y0>st.y1){st.y1=st.y0;$('#y1').value=st.y1}st.yr=null;st.shown=24;render()});
+$('#y1').addEventListener('change',e=>{st.y1=+e.target.value;if(st.y1<st.y0){st.y0=st.y1;$('#y0').value=st.y0}st.yr=null;st.shown=24;render()});
+$('#lv').addEventListener('change',e=>{st.lv=e.target.value;st.shown=24;render()});
+$('#bs').addEventListener('change',e=>{st.bs=e.target.value;st.yr=null;st.shown=24;render()});
+$('#q').addEventListener('input',e=>{st.q=e.target.value.trim();st.shown=24;render()});
+$('#ph').addEventListener('change',e=>{st.ph=e.target.checked;st.shown=24;render()});
+$('#sort').addEventListener('change',e=>{st.sort=e.target.value;st.shown=24;renderList()});
+$('#reset').addEventListener('click',()=>{st.y0=yMin;st.y1=yMax;st.types.clear();st.lv='';st.bs='';st.q='';st.ph=false;st.yr=null;st.shown=24;$('#y0').value=yMin;$('#y1').value=yMax;$('#lv').value='';$('#bs').value='';$('#q').value='';$('#ph').checked=false;typesEl.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed','false'));render()});
+$('#more').addEventListener('click',()=>{st.shown+=24;renderList()});
+const chipFade=()=>typesEl.classList.toggle('end',typesEl.scrollLeft+typesEl.clientWidth>=typesEl.scrollWidth-4);
+typesEl.addEventListener('scroll',chipFade,{passive:true});addEventListener('resize',chipFade);
+
+function pass(e,ignoreType){
+  if(e.year<st.y0||e.year>st.y1)return false;
+  if(st.yr!=null&&e.year!==st.yr)return false;
+  if(!ignoreType&&st.types.size&&!st.types.has(e.type))return false;
+  if(st.bs==='hq'&&!e.inhq)return false;
+  if(st.bs==='core'&&e.core!==1)return false;
+  if(st.bs==='log'&&!e.inlog)return false;
+  if(st.lv){if(st.lv==='-'){if(e.level)return false}else if(e.level!==st.lv)return false}
+  if(st.ph&&!(e.photos&&e.photos.length))return false;
+  if(st.q){const s=(e.name+' '+e.addr+' '+e.a1+' '+e.a2+' '+e.type+' '+(e.sub||'')+' '+(e.cause||'')+' '+(e.remark||'')).toLowerCase();if(!s.includes(st.q.toLowerCase()))return false}
+  return true;
+}
+let F=[];
+function render(){
+  F=EV.filter(e=>pass(e));
+  const typeCounts={};EV.filter(e=>pass(e,true)).forEach(e=>typeCounts[e.type]=(typeCounts[e.type]||0)+1);
+  typesEl.querySelectorAll('[data-n]').forEach(s=>s.textContent=typeCounts[s.dataset.n]||0);
+  $('#count').textContent=`${F.length.toLocaleString('ko-KR')}건 표시 / 전체 ${EV.length.toLocaleString('ko-KR')}건`;
+  renderFigs();renderSide();renderMap();renderBars();renderList();chipFade();
+}
+
+/* ---------- key figures ---------- */
+function renderFigs(){
+  const bio=e=>e.type==='감염병·식중독';
+  const dm=F.filter(e=>!bio(e)).reduce((s,e)=>s+(e.dead||0)+(e.miss||0),0);
+  const inj=F.filter(e=>!bio(e)).reduce((s,e)=>s+(e.inj||0),0);
+  const bd=F.filter(bio).reduce((s,e)=>s+(e.dead||0),0);
+  const mapped=F.filter(e=>e.lat!=null).length;
+  $('#figs').innerHTML=[
+    [F.length,'수록 사건'],[dm,'사망·실종 (감염병 제외)'],[inj,'부상 (감염병 제외)'],[bd,'감염병 사망']
+  ].map(([v,l])=>`<div><b class="num">${fmt(v)}</b><span>${l}</span></div>`).join('');
+  const off=F.length-mapped;
+  $('#offmap').innerHTML=off?`지도에 찍히지 않은 사건 ${fmt(off)}건(전국·다지역 발생, 해외 발생, 위치 미상)은 <button type="button" id="goList">재난 목록</button>에서 볼 수 있습니다.`:'';
+  const g=$('#goList');if(g)g.onclick=()=>{location.hash='#list'};
+}
+
+/* ---------- side panel ---------- */
+function renderSide(){
+  const c={};F.forEach(e=>{const f=famOf(e.type);c[f]=(c[f]||0)+1});
+  $('#legend').innerHTML=Object.entries(FAM).map(([k,v])=>`<div class="r"><i style="background:var(--${v})"></i>${esc(k)}<span class="num">${fmt(c[k]||0)}건</span></div>`).join('');
+  $('#sz').innerHTML=[[0,'0'],[10,'10'],[100,'100+']].map(([n,l])=>{const r=rad(n);return `<span><em style="width:${r*2}px;height:${r*2}px"></em>${l}</span>`}).join('')+'<span>점 크기: 사망·실종(명)</span>';
+  const dm=e=>(e.dead||0)+(e.miss||0);
+  const top=F.filter(e=>e.type!=='감염병·식중독'&&dm(e)>0).sort((a,b)=>dm(b)-dm(a)||a.date.localeCompare(b.date)).slice(0,8);
+  $('#toplist').innerHTML=top.length?top.map(e=>`<li><a href="#e-${esc(e.id)}"><i style="background:var(--${fcls(e.type)})"></i><span>${esc(e.name)}<small>${esc(e.date)}${e.a1||e.country?' · '+esc(e.a1||e.country):''}</small></span><b class="num">${fmt(dm(e))}</b></a></li>`).join(''):'<li class="note" style="padding-top:10px">사망·실종이 기록된 사건이 없습니다(감염병 제외).</li>';
+}
+
+/* ---------- map ---------- */
+let map,layer;
+function initMap(){
+  if(map)return;
+  map=L.map('mapc',{zoomControl:true,attributionControl:true,minZoom:6,maxZoom:13,zoomSnap:.25,maxBounds:[[31.5,122.5],[39.6,132.6]],maxBoundsViscosity:.8,preferCanvas:false}).setView([36.2,127.8],7);
+  map.attributionControl.setPrefix(false);
+  map.attributionControl.addAttribution('경계: 통계청 SGIS·admdongkor (CC BY 4.0)');
+  const G=window.KSD_GEO||{};
+  if(G.sgg)L.geoJSON(G.sgg,{interactive:false,style:()=>({className:'land'})}).addTo(map);
+  if(G.sido)L.geoJSON(G.sido,{interactive:false,style:()=>({className:'sido'})}).addTo(map);
+  layer=L.layerGroup().addTo(map);
+}
+function rad(n){return Math.min(30,5+1.7*Math.sqrt(n||0))}
+function renderMap(){
+  if($('#mapv').hidden)return;
+  initMap();layer.clearLayers();
+  const pts=F.filter(e=>e.lat!=null).sort((a,b)=>((b.dead||0)+(b.miss||0))-((a.dead||0)+(a.miss||0)));
+  for(const e of pts){
+    const n=(e.dead||0)+(e.miss||0);
+    const m=L.circleMarker([e.lat,e.lon],{radius:rad(n),className:'mk '+fcls(e.type),weight:2,fillOpacity:.82});
+    m.bindTooltip(`<b>${esc(e.name)}</b><br>${esc(e.date)} · ${esc(e.a1)} ${esc(e.a2)}<br>사망 ${fmt(e.dead)} · 실종 ${fmt(e.miss)} · 부상 ${fmt(e.inj)}`,{direction:'top',offset:[0,-rad(n)]});
+    m.on('click',()=>{location.hash='#e-'+e.id});
+    m.on('keypress',ev=>{if(ev.originalEvent.key==='Enter')location.hash='#e-'+e.id});
+    layer.addLayer(m);
+  }
+}
+
+/* ---------- timeline ---------- */
+function renderBars(){
+  const base=EV.filter(e=>{const y=st.yr;st.yr=null;const r=pass(e);st.yr=y;return r});
+  const span=[];for(let y=Math.min(...years);y<=Math.max(...years);y++)span.push(y);
+  const by={};span.forEach(y=>by[y]={f1:0,f2:0,f3:0,f4:0,n:0});
+  base.forEach(e=>{const c=fcls(e.type);by[e.year][c]++;by[e.year].n++});
+  const max=Math.max(1,...span.map(y=>by[y].n));
+  const has=new Set(years);
+  $('#bars').innerHTML=span.map(y=>{
+    if(!has.has(y))return `<div class="gap" title="${y}년: 원천 판본 없음"></div>`;
+    const b=by[y];const h=v=>`${(v/max*100).toFixed(2)}%`;
+    return `<button type="button" class="bar" data-y="${y}" aria-pressed="${st.yr===y}" aria-label="${y}년 ${b.n}건">`+['f1','f2','f3','f4'].filter(k=>b[k]).map(k=>`<s class="${k}" style="height:${h(b[k])}"></s>`).join('')+`<span class="n num" style="bottom:calc(${h(b.n)} + 2px)">${b.n||''}</span></button>`}).join('');
+  $('#yrs').innerHTML=span.map((y,i)=>{const lab=(y%5===0||i===0||i===span.length-1);const edge=(i===0&&y%5!==0&&5-y%5<3)||(i===span.length-1&&y%5!==0&&y%5<3);return `<span${edge?' class="edge"':''}>${lab?("'"+String(y).slice(2)):''}</span>`}).join('');
+  const FN=Object.entries(FAM);
+  $('#tvt').innerHTML=`<thead><tr><th>연도</th>${FN.map(([k])=>`<th>${esc(k)}</th>`).join('')}<th>합계</th></tr></thead><tbody>`+span.filter(y=>has.has(y)).map(y=>`<tr><td>${y}</td>${FN.map(([,v])=>`<td>${by[y][v]}</td>`).join('')}<td><b>${by[y].n}</b></td></tr>`).join('')+'</tbody>';
+  const ERA={log:'주요 사고 일지 · 2002·2006년판',hq:'대책본부 운영 현황 · 2006·2016~2024년판'};
+  const inL=(e,k)=>k==='log'?e.inlog:e.inhq;
+  const row=k=>{const runs=[];span.forEach(y=>{const on=EV.some(e=>e.year===y&&inL(e,k));const l=runs[runs.length-1];if(l&&l.on===on)l.n++;else runs.push({on,n:1})});return runs.map(r=>`<span style="grid-column:span ${r.n}" title="${r.on?esc(ERA[k]):''}">${r.on?esc(ERA[k]):''}</span>`).join('')};
+  $('#eras').innerHTML=row('log');$('#eras2').innerHTML=row('hq');
+  const both=span.filter(y=>EV.some(e=>e.year===y&&e.inlog)&&EV.some(e=>e.year===y&&e.inhq));
+  $('#tlp').textContent='막대를 누르면 그해 사건만 봅니다.'+(span.some(y=>!has.has(y))?' 빗금은 원천 판본이 없어 비어 있는 연도입니다.':'')+(st.bs==='core'?` 공통 기준은 국내 사고형 사회재난(해양·수상 사고, 감염병, 가축전염병, 기반 기능 마비 제외) 가운데 사망·실종 7명 이상인 사건으로, 연도를 견줄 때 쓰는 기준입니다. 1995~2005년 대책본부 표 단독 사건의 인명 피해는 2004년판과 당시 보도로 채웠고, 끝내 찾지 못한 ${EV.filter(e=>e.core===null).length}건은 빠져 있습니다. 2007년 뒤는 대책본부 표에만 기대므로 적게 셀 수 있습니다.`:st.bs==='hq'?' 1995~2006년은 2006년판의 참고 표, 2007~2024년은 2016~2024년판의 표에 실린 사건입니다.':st.bs==='log'?'':' 두 기준은 수록 범위가 달라 막대 높이를 그대로 비교할 수 없습니다.'+(both.length?` ${both[0]}~${both[both.length-1]}년은 두 기준의 사건이 함께 들어 있고, 두 표에 다 실린 사건은 한 번만 셉니다.`:''));
+}
+$('#bars').addEventListener('click',e=>{const b=e.target.closest('.bar');if(!b)return;const y=+b.dataset.y;st.yr=(st.yr===y)?null:y;st.shown=24;render()});
+const tip=$('#tip');
+$('#bars').addEventListener('pointermove',e=>{const b=e.target.closest('.bar');if(!b){tip.style.display='none';return}
+  const y=+b.dataset.y;const xs=F.length&&st.yr===y?F:EV.filter(v=>v.year===y&&pass({...v,year:v.year},false));
+  const c={};xs.forEach(v=>{const f=famOf(v.type);c[f]=(c[f]||0)+1});
+  tip.innerHTML=`<b>${y}년 ${xs.length}건</b><br>`+Object.entries(c).map(([k,v])=>`${esc(k)} ${v}`).join('<br>');
+  tip.style.display='block';tip.style.left=Math.min(innerWidth-250,e.clientX+12)+'px';tip.style.top=(e.clientY-10-tip.offsetHeight)+'px'});
+$('#bars').addEventListener('pointerleave',()=>tip.style.display='none');
+
+/* ---------- list ---------- */
+const ICON={f1:'<path d="M32 6c4 10 14 14 14 28a14 14 0 1 1-28 0c0-7 4-11 6-16 2 6 5 8 8 8-3-7-2-14 0-20z"/>',
+ f2:'<path d="M6 40h52l-7 12H13zM18 38V22h20v16M38 30h10l4 8M24 16h8"/>',
+ f3:'<path d="M8 54h48M14 54V22l14-10 14 10v32M28 54V36h8v18M42 30l10 6v18"/>',
+ f4:'<circle cx="32" cy="32" r="22"/><path d="M32 18v16M32 42v2"/>'};
+function ph(e){
+  const c=fcls(e.type);
+  if(e.photos&&e.photos.length)return `<img loading="lazy" src="${esc(e.photos[0].t||e.photos[0].f)}" alt="${esc(e.photos[0].cap||e.name)}">`;
+  return `<div class="noph"><svg viewBox="0 0 64 64" fill="none" stroke="var(--${c})" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">${ICON[c]}</svg><span>${e.set==='log'?(e.year<=2002?'2002년판':'2006년판')+' 사고 일지에는 사진이 없습니다':(e.year<=2006?'2006년판 대책본부 운영 현황에는 사진이 없습니다':'재난연감에 현장 사진이 실리지 않은 사건')}</span></div>`;
+}
+function sorted(){
+  const a=F.slice();
+  if(st.sort==='new')a.sort((x,y)=>y.date.localeCompare(x.date));
+  else if(st.sort==='old')a.sort((x,y)=>x.date.localeCompare(y.date));
+  else if(st.sort==='dead')a.sort((x,y)=>((y.dead||0)+(y.miss||0))-((x.dead||0)+(x.miss||0))||y.date.localeCompare(x.date));
+  else a.sort((x,y)=>((y.photos||[]).length?1:0)-((x.photos||[]).length?1:0)||y.date.localeCompare(x.date));
+  return a;
+}
+function renderList(){
+  if($('#listv').hidden)return;
+  const a=sorted();
+  $('#lh').textContent=`사건 ${a.length.toLocaleString('ko-KR')}건`;
+  const g=$('#grid');
+  if(!a.length){g.innerHTML='<p class="empty">조건에 맞는 사건이 없습니다. 필터를 줄여 보세요.</p>';$('#more').hidden=true;return}
+  g.innerHTML=a.slice(0,st.shown).map(e=>{const c=fcls(e.type),np=(e.photos||[]).length;return `<button type="button" class="card" data-id="${esc(e.id)}">
+    <div class="ph">${ph(e)}${np?`<span class="tag">사진 ${np}</span>`:''}</div>
+    <div class="bd"><div class="meta"><span class="hz"><i style="background:var(--${c})"></i>${esc(e.type)}</span><time class="num">${esc(e.date)}</time></div><h3>${esc(e.name)}</h3><div class="loc">${esc([e.a1,e.a2].filter(Boolean).join(' ')||e.addr)}</div>
+    ${cfig(e)}</div></button>`}).join('');
+  $('#more').hidden=a.length<=st.shown;
+}
+function cfig(e){
+  const dm=(e.dead==null&&e.miss==null)?null:(e.dead||0)+(e.miss||0);
+  if(dm==null&&e.inj==null&&e.prop==null)return `<div class="cs">${esc(e.scale?(e.scale.length>40?e.scale.slice(0,39)+'…':e.scale):'인명피해 기록 없음')}</div>`;
+  return `<div class="cf num"><div><b>${fmt(dm)}</b><span>사망·실종</span></div><div><b>${fmt(e.inj)}</b><span>부상</span></div><div><b>${e.prop!=null?fmt(e.prop):'–'}</b><span>재산피해(억원)</span></div></div>`;
+}
+$('#grid').addEventListener('click',e=>{const c=e.target.closest('.card');if(c)location.hash='#e-'+c.dataset.id});
+
+/* ---------- detail ---------- */
+const dlg=$('#dlg');
+function openDetail(id){
+  const e=EV.find(x=>x.id===id);if(!e)return false;
+  const ph=e.photos||[];
+  const precTxt={1:'읍·면·동 또는 지점 수준',2:'시·군·구 수준 또는 해상 추정 위치',3:'시·도 수준 또는 신뢰도 낮은 추정 위치'};
+  const hq=[['중앙재난안전대책본부',e.hq_c],[e.year<=2005?'부처 사고대책본부':'중앙사고수습본부',e.hq_m],['시·도 대책본부',e.hq_s],['시·군·구 대책본부',e.hq_g]].filter(x=>x[1]);
+  const rows=[
+    ['사건 ID',e.id],['재난 유형',`${e.type}${e.sub&&e.sub!==e.type?' · '+e.sub:''}`],
+    ['기간',e.end&&e.end!==e.date?`${e.date} ~ ${e.end}`:e.date],
+    ['발생 장소(원문)',e.addr],['원인·경위',e.cause],['행정구역',[e.a1,e.a2,e.a3].filter(Boolean).join(' ')],
+    ['좌표',e.lat!=null?`${e.lat.toFixed(4)}, ${e.lon.toFixed(4)} · 정밀도 ${e.prec} (${precTxt[e.prec]||''})`:({national:'전국 단위 — 지도 비표시','multi-region':'여러 지역 — 지도 비표시',overseas:'해외 발생'+(e.country&&e.country!=='대한민국'?`(${e.country})`:'')+' — 지도 비표시','sea-unlocated':'해상 — 원문만으로 위치를 정할 수 없어 지도 비표시',unlocated:'원문만으로 위치를 정할 수 없어 지도 비표시'}[e.scope]||'위치 미상')],
+    ['좌표 산출',[e.gmethod,e.gnote].filter(Boolean).join(' — ')],
+    ['피해 규모',e.scale],['재산피해',e.prop!=null?fmt(e.prop)+' 억원':''],
+    ['대책본부 설치',hq.map(x=>x[0]+(x[1]&&x[1]!=='○'?` (${x[1]})`:'')).join(', ')],
+    ['공통 기준',e.core===1?'해당(국내 사고형, 사망·실종 7명 이상)':e.core===0?'해당 없음':'판단 불가(인명 피해 기록 없음)'],
+    ['인명 피해 출처',e.cas_src==='press'?'당시 보도·기록 자료(재난연감에 없음 — 비고와 원천 참조)':(e.cas_src===''&&e.core===null?'재난연감과 당시 보도에서 찾지 못함':'')],
+    ['재난관리 주관기관',e.agency],['비고',e.remark],
+    ['수록 기준',e.basis],['원천',e.src],['함께 실린 판본',(e.eds||[]).map(x=>x+'년판').join(', ')]
+  ].filter(r=>r[1]);
+  $('#dbody').innerHTML=`<div class="dh"><div><h2 id="dtitle">${esc(e.name)}</h2><div class="meta">${esc(e.date)} · ${esc([e.a1,e.a2].filter(Boolean).join(' ')||e.addr)} · ${esc(e.type)}</div></div><button class="x" type="button" id="dx" aria-label="닫기">×</button></div>
+   ${ph.length?`<div class="gal"><div class="gtrack" id="gt">${ph.map(p=>`<figure><img src="${esc(p.f)}" alt="${esc(p.cap||e.name)}"><figcaption>${esc(p.cap||'')}${p.credit?' · 사진: '+esc(p.credit):''} · 출처: ${esc(p.src)}</figcaption></figure>`).join('')}</div>${ph.length>1?'<div class="gnav"><button type="button" id="gp" aria-label="이전 사진">‹</button><button type="button" id="gn" aria-label="다음 사진">›</button></div>':''}</div>`:''}
+   <div class="facts num"><div><b>${fmt(e.dead)}</b><span>사망</span></div><div><b>${fmt(e.miss)}</b><span>실종</span></div><div><b>${fmt(e.inj)}</b><span>부상</span></div><div><b>${e.prop!=null?fmt(e.prop):'–'}</b><span>재산피해(억원)</span></div></div>
+   <dl class="dl2">${rows.map(r=>`<dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd>`).join('')}</dl>
+   <div class="dact">${e.lat!=null?'<button type="button" id="dmap">지도에서 보기</button>':''}<button type="button" id="dcopy">이 사건 기록 복사</button></div>`;
+  $('#dx').onclick=()=>closeDetail();
+  const gt=$('#gt');
+  if(gt&&ph.length>1){const go=d=>{const w=gt.clientWidth;gt.scrollTo({left:Math.round(gt.scrollLeft/w+d)*w,behavior:'smooth'})};$('#gp').onclick=()=>go(-1);$('#gn').onclick=()=>go(1)}
+  const dm=$('#dmap');if(dm)dm.onclick=()=>{pendingFly=e;location.hash='#map'};
+  $('#dcopy').onclick=async ev=>{try{await navigator.clipboard.writeText(rows.map(r=>r[0]+': '+r[1]).join('\n'));ev.target.textContent='복사했습니다'}catch(_){ev.target.textContent='복사할 수 없습니다'}};
+  if(!dlg.open)dlg.showModal();
+  dlg.scrollTop=0;
+  return true;
+}
+let lastView='map',pendingFly=null,curView=null;
+function closeDetail(){if(dlg.open)dlg.close();if(location.hash.startsWith('#e-'))history.replaceState(null,'','#'+lastView)}
+dlg.addEventListener('close',()=>{if(location.hash.startsWith('#e-'))history.replaceState(null,'','#'+lastView)});
+dlg.addEventListener('click',e=>{if(e.target===dlg)closeDetail()});
+document.addEventListener('keydown',e=>{if(!dlg.open)return;const gt=$('#gt');if(!gt)return;if(e.key==='ArrowRight'){$('#gn')?.click()}if(e.key==='ArrowLeft'){$('#gp')?.click()}});
+
+/* ---------- about ---------- */
+function renderAbout(){
+  const m=META;
+  $('#aboutc').innerHTML=m.aboutHtml||'';
+  const cp=$('#copycsv');
+  if(cp)cp.onclick=async()=>{try{const r=await fetch('data/events.csv');const t=await r.text();await navigator.clipboard.writeText(t);cp.textContent='CSV를 복사했습니다'}catch(_){cp.textContent='복사할 수 없습니다 — 파일 링크를 이용하세요'}};
+}
+
+/* ---------- routing ---------- */
+function show(v){
+  for(const [k,id] of [['map','#mapv'],['list','#listv'],['about','#aboutv']])$(id).hidden=(k!==v);
+  $('#lead').dataset.v=v;$('#headline').textContent={map:'사회재난 아카이브',list:'재난 목록',about:'자료·방법'}[v];$('#figs').hidden=(v==='about');$('#filters').hidden=(v==='about');
+  document.querySelectorAll('nav.tabs a').forEach(a=>a.setAttribute('aria-current',a.dataset.v===v?'page':'false'));
+  if(v==='map'){initMap();setTimeout(()=>{map.invalidateSize();renderMap();if(pendingFly){map.flyTo([pendingFly.lat,pendingFly.lon],Math.max(map.getZoom(),10));pendingFly=null}},30)}
+  if(v==='list')renderList();
+  if(v==='about')renderAbout();
+}
+function route(){
+  const h=location.hash.slice(1)||'map';
+  if(h.startsWith('e-')){if(!$('#'+lastView+'v')||$('#'+lastView+'v').hidden)show(lastView);if(!openDetail(h.slice(2)))location.hash='#'+lastView;return}
+  if(dlg.open)dlg.close();
+  const v=['map','list','about'].includes(h)?h:'map';lastView=v;if(curView!==v){curView=v;show(v);window.scrollTo(0,0)}else show(v);
+}
+window.addEventListener('hashchange',route);
+render();route();
+}
+</script>
+</body>
+</html>
