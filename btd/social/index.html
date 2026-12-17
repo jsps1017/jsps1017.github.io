@@ -199,7 +199,7 @@ table.t th{font-weight:700;box-shadow:inset 0 -1px 0 var(--rule)}
 .card{display:flex;flex-direction:column;text-align:left;border:0;padding:0;background:var(--bg);cursor:pointer;width:100%}
 .card:hover h3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
 .card .ph{aspect-ratio:4/3;background:var(--soft);position:relative;overflow:hidden;width:100%}
-.card .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.card .ph img{width:100%;height:100%;object-fit:cover;display:block}.ph img.nd{object-fit:contain}
 .card .tag{position:absolute;left:0;top:0;background:var(--ink);color:var(--bg);font-size:13px;font-weight:600;padding:4px 8px}
 .noph{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:14px;color:var(--mute);font-size:13px;line-height:1.45}
 .noph svg{position:absolute;right:14px;top:14px;width:56px;height:56px}
@@ -288,7 +288,7 @@ dialog#dlg::backdrop{background:rgb(0 0 0/.6)}
 </style>
 <footer class="ft"><div class="wrap">
   <span>사회재난 아카이브는 <b>Beyond the Disaster Lab</b>의 프로젝트입니다.</span>
-  <span>원천: 행정안전부 『재난연감』 2002·2003·2004·2006·2016~2024년판(1995~2005년 대책본부 표 단독 사건 13건의 인명 피해는 당시 보도로 보완) · 연감 사진의 권리는 행정안전부와 각 제공 기관, 위키미디어 공용 사진은 각 저작자(라이선스는 사진 밑에 표기)</span>
+  <span>원천: 행정안전부 『재난연감』 2002·2003·2004·2006·2016~2024년판(1995~2005년 대책본부 표 단독 사건 13건의 인명 피해는 당시 보도로 보완) · 연감 사진의 권리는 행정안전부와 각 제공 기관, 위키미디어 공용 사진은 각 저작자, e영상역사관 사진은 공보처 촬영·공공누리 제4유형(라이선스는 사진 밑에 표기)</span>
   <span>행정구역 경계: 통계청 SGIS 기반 vuski/admdongkor (CC BY 4.0)</span>
   <span>지오코딩 일부: © OpenStreetMap contributors (Nominatim)</span>
   <span>글꼴: Pretendard (SIL OFL 1.1)</span>
@@ -441,7 +441,7 @@ const ICON={f1:'<path d="M32 6c4 10 14 14 14 28a14 14 0 1 1-28 0c0-7 4-11 6-16 2
  f4:'<circle cx="32" cy="32" r="22"/><path d="M32 18v16M32 42v2"/>'};
 function ph(e){
   const c=fcls(e.type);
-  if(e.photos&&e.photos.length)return `<img loading="lazy" src="${esc(e.photos[0].t||e.photos[0].f)}" alt="${esc(e.photos[0].cap||e.name)}">`;
+  if(e.photos&&e.photos.length)return `<img loading="lazy" src="${esc(e.photos[0].t||e.photos[0].f)}"${e.photos[0].nd?' class="nd"':''} alt="${esc(e.photos[0].cap||e.name)}">`;
   return `<div class="noph"><svg viewBox="0 0 64 64" fill="none" stroke="var(--${c})" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">${ICON[c]}</svg><span>${e.set==='log'?(e.year<=2002?'2002년판':'2006년판')+' 사고 일지에는 사진이 없습니다':(e.year<=2006?'2006년판 대책본부 운영 현황에는 사진이 없습니다':'재난연감에 현장 사진이 실리지 않은 사건')}</span></div>`;
 }
 function sorted(){
