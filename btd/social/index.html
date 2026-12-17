@@ -282,7 +282,8 @@ table.hm tr.hbr td{text-align:left;font-size:13px;color:var(--mute);padding:10px
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .tip .tk{display:inline-block;width:12px;height:3px;margin:0 6px 3px 0;vertical-align:middle}
 .tip .tm{color:var(--mute)}
-@media(max-width:600px){.hr{grid-template-columns:78px minmax(0,1fr) 76px;gap:0 10px}.gc h2{font-size:20px}}
+.hb.wide .hr{grid-template-columns:118px minmax(0,1fr) 112px}
+@media(max-width:600px){.hr{grid-template-columns:78px minmax(0,1fr) 76px;gap:0 10px}.hb.wide .hr{grid-template-columns:70px minmax(0,1fr) 100px}.gc h2{font-size:20px}}
 </style>
 <section class="view" id="graphv" hidden>
   <div class="wrap">
@@ -309,6 +310,14 @@ table.hm tr.hbr td{text-align:left;font-size:13px;color:var(--mute);padding:10px
     </div>
     <p class="gf">정부는 대통령 취임일부터 다음 대통령 취임 전날까지입니다. 탄핵소추로 직무가 정지된 기간과 박근혜 대통령 파면(2017.3.10.) 뒤 권한대행 기간은 그 정부에 넣었고, 윤석열 정부는 2024년 말까지만 자료가 있습니다. 노태우 정부는 1993년 1월 1일~2월 24일(55일)만 들어 있어 연평균을 내지 않습니다. 감염병은 연 단위 행이라 행의 시작일로 정부를 나누며, 코로나19 2022년 행은 문재인 정부에 들어갑니다.</p>
     <details class="tv"><summary>표로 보기</summary><div class="scroll"><table class="t num" id="gtadm"></table></div></details>
+    <section class="gc" aria-labelledby="gh7">
+      <div class="hd"><h2 id="gh7">정부별 재산피해액</h2></div>
+      <p class="gd">재산피해액(억 원)을 정부 기간으로 나눈 1년 평균입니다. 이 그림만 공통 기준이 아니라, 재산피해액이 적힌 2007년 이후 사건 전체로 그립니다. 이름 밑은 자료 기간과 건수입니다.</p>
+      <div class="lg" aria-hidden="true"><span><i style="background:var(--f1)"></i>화재·폭발</span><span><i style="background:var(--f2)"></i>수상·교통</span><span><i style="background:var(--f3)"></i>붕괴·산업·화학</span><span><i style="background:var(--f4)"></i>기타</span></div>
+      <div class="hb wide" id="gprop"></div>
+      <p class="gf" id="gpropf"></p>
+      <details class="tv"><summary>표로 보기</summary><div class="scroll"><table class="t num" id="gtprop"></table></div></details>
+    </section>
     <section class="gc" aria-labelledby="gh4">
       <div class="hd"><h2 id="gh4">정부별·유형별 사건 수</h2></div>
       <p class="gd">칸의 숫자는 건수이고, 많을수록 진합니다. 정부마다 자료 기간(이름 밑)이 다르니 견줄 때는 위의 연평균을 함께 보십시오.</p>
@@ -440,11 +449,11 @@ $('#more').addEventListener('click',()=>{st.shown+=24;renderList()});
 const chipFade=()=>typesEl.classList.toggle('end',typesEl.scrollLeft+typesEl.clientWidth>=typesEl.scrollWidth-4);
 typesEl.addEventListener('scroll',chipFade,{passive:true});addEventListener('resize',chipFade);
 
-function pass(e,ignoreType){
+function pass(e,ignoreType,ignoreBasis){
   if(e.year<st.y0||e.year>st.y1)return false;
   if(st.yr!=null&&e.year!==st.yr)return false;
   if(!ignoreType&&st.types.size&&!st.types.has(e.type))return false;
-  const bs=bsEff();
+  const bs=ignoreBasis?'':bsEff();
   if(bs==='hq'&&!e.inhq)return false;
   if(bs==='core'&&e.core!==1)return false;
   if(bs==='log'&&!e.inlog)return false;
@@ -664,7 +673,7 @@ function gBrk(rows,always){
 const tkey=(f,lab,v)=>`<br><i class="tk" style="background:var(--${f})"></i>${esc(lab)} ${v}`;
 function gNote(){
   const p=['<b>그래프는 공통 기준 사건만으로 그립니다.</b> 유형과 관계없이 사망·실종이 7명 이상인 사건으로, 해양·수상 사고와 해외에서 일어난 사건, 감염병의 연 단위 행도 들어 있습니다. 두 원천 표는 수록 범위가 달라, 섞어 세면 정부별 평균과 비율을 견줄 수 없기 때문입니다.',
-   '2007년부터는 대책본부 운영 현황에만 기대므로, 이명박 정부 뒤와 노무현 정부 마지막 1년 2개월은 적게 셌을 수 있습니다(하한값). 감염병은 사망자 수가 너무 커서 사망·실종 그림에서는 빼고 위쪽 숫자에 따로 적었습니다. 기간·대응 수준·유형·검색 필터는 그대로 걸리고, 지도와 목록으로 돌아가면 고른 수록 기준이 다시 걸립니다.'];
+   '2007년부터는 대책본부 운영 현황에만 기대므로, 이명박 정부 뒤와 노무현 정부 마지막 1년 2개월은 적게 셌을 수 있습니다(하한값). 감염병은 사망자 수가 너무 커서 사망·실종 그림에서는 빼고 위쪽 숫자에 따로 적었습니다. 재산피해액 그림만은 공통 기준이 아니라 재산피해액이 적힌 2007년 이후 사건 전체로 그립니다. 기간·대응 수준·유형·검색 필터는 그대로 걸리고, 지도와 목록으로 돌아가면 고른 수록 기준이 다시 걸립니다.'];
   if(st.yr!=null)p.push(`지금은 지도의 연도 막대에서 고른 ${st.yr}년만 봅니다. <button type="button" data-yr="1">모든 해 보기</button>`);
   $('#gnote').innerHTML=p.map(x=>`<p>${x}</p>`).join('');
 }
@@ -711,13 +720,13 @@ function gYear(){
 function gBars(el,rows,o){
   const ok=r=>r.days>=365;
   const max=Math.max(1e-9,...rows.filter(ok).map(r=>o.val(r)/r.yrs));
-  const bi=gBrk(rows);let h='';
+  const bi=o.nobrk?-1:gBrk(rows);let h='';
   rows.forEach((r,j)=>{
     if(j===bi)h+=`<div class="hbrk" role="separator">${esc(BRKN)}</div>`;
     const k=`${o.key}:${r.i}`,v=o.val(r),fam=o.fam(r);let bar,end;
     if(!ok(r)){bar=`<span class="hna">자료 기간 ${r.days}일 — 연평균을 내지 않음</span>`;end='–'}
-    else{const rt=v/r.yrs;bar=`<div class="hbar" style="width:${(rt/max*100).toFixed(3)}%">${FK.filter(f=>fam[f]>0).map(f=>`<s class="${f}" style="flex:${fam[f]}"></s>`).join('')}</div>`;end=`연 ${rate1(rt)}${o.unit}`}
-    GT.set(k,`<b>${ok(r)?'연 '+rate1(v/r.yrs)+o.unit:fmt(v)+o.unit}</b> · ${esc(r.a.name)} 정부<br><span class="tm">${esc(term(r.a))}${r.a.note?' ('+esc(r.a.note)+')':''}<br>자료 ${esc(yrs1(r))} · ${fmt(v)}${o.unit}</span>`+FK.filter(f=>fam[f]).map(f=>tkey(f,FNM[f],fmt(fam[f])+o.unit)).join(''));
+    else{const rt=v/r.yrs;bar=`<div class="hbar" style="width:${(rt/max*100).toFixed(3)}%">${FK.filter(f=>fam[f]>0).map(f=>`<s class="${f}" style="flex:${fam[f]}"></s>`).join('')}</div>`;end=`연 ${o.rf?o.rf(rt):rate1(rt)+o.unit}`}
+    GT.set(k,`<b>${ok(r)?'연 '+(o.rf?o.rf(v/r.yrs):rate1(v/r.yrs)+o.unit):fmt(v)+o.unit}</b> · ${esc(r.a.name)} 정부<br><span class="tm">${esc(term(r.a))}${r.a.note?' ('+esc(r.a.note)+')':''}<br>자료 ${esc(yrs1(r))} · ${fmt(v)}${o.unit}</span>`+FK.filter(f=>fam[f]).map(f=>tkey(f,FNM[f],fmt(fam[f])+o.unit)).join(''));
     h+=`<div class="hr" data-k="${k}" tabindex="0"><div class="hl"><b>${esc(r.a.name)}</b><small class="num">${esc(o.sub(r))}</small></div><div class="ht">${bar}${o.cap?o.cap(r):''}</div><div class="hv num">${end}</div></div>`;
   });
   el.innerHTML=rows.length?h:'<p class="empty">조건에 맞는 사건이 없습니다.</p>';
@@ -770,6 +779,23 @@ function gMonth(xs){
   $('#gmonthf').textContent=sk?`연 단위 행인 감염병·가축전염병과 날짜가 연도만 알려진 사건 ${sk}건은 뺐습니다.`:'';
   $('#gtmonth').innerHTML=`<thead><tr><th>달</th>${FK.map(f=>`<th>${esc(FNM[f])}</th>`).join('')}<th>합계</th></tr></thead><tbody>`+m.map((b,i)=>`<tr><td>${i+1}월</td>${FK.map(f=>`<td>${b[f]}</td>`).join('')}<td><b>${b.n}</b></td></tr>`).join('')+'</tbody>';
 }
+function gProp(){
+  const P0=Date.UTC(2007,0,1),P1=Date.UTC(2024,11,31);
+  const xs=EV.filter(e=>e.prop!=null&&evT(e)>=P0&&pass(e,false,true));
+  let ws=Math.max(P0,Date.UTC(st.y0,0,1)),we=Math.min(P1,Date.UTC(st.y1,11,31));
+  if(st.yr!=null){ws=Math.max(ws,Date.UTC(st.yr,0,1));we=Math.min(we,Date.UTC(st.yr,11,31))}
+  const rows=GADM.map((a,i)=>{const s=Math.max(a.s,ws),e=Math.min(a.e,we),days=e>=s?Math.round((e-s)/DAY)+1:0;
+    return {a,i,days,yrs:days/365.25,n:0,n0:0,p:0,pf:{f1:0,f2:0,f3:0,f4:0},top:null}});
+  xs.forEach(e=>{const i=admIx(e);if(i<0)return;const r=rows[i],k=fcls(e.type);r.n++;if(dmOf(e)===0)r.n0++;r.p+=e.prop;r.pf[k]+=e.prop;if(!r.top||e.prop>r.top.prop)r.top=e});
+  const rs=rows.filter(r=>r.days>0||r.n>0);
+  const won=v=>Number(v).toLocaleString('ko-KR',{maximumFractionDigits:1});
+  if(!xs.length){$('#gprop').innerHTML='<p class="empty">조건에 맞는 사건이 없습니다. 재산피해액은 2007년부터 대책본부 기록에만 있습니다.</p>'}
+  else gBars($('#gprop'),rs,{key:'ap',val:r=>r.p,fam:r=>r.pf,unit:'억 원',nobrk:true,rf:v=>v>=10000?`${(v/10000).toFixed(1)}조 원`:`${rate1(v)}억 원`,sub:r=>`${yrs1(r)} · ${fmt(r.n)}건`,
+    cap:r=>r.top?`<a class="htop" href="#e-${esc(r.top.id)}">가장 큰 사건: ${esc(r.top.name)} ${won(r.top.prop)}억 원</a>`:''});
+  const tot=xs.reduce((t,e)=>t+e.prop,0),eco=xs.filter(e=>e.type==='기반 기능 마비'||e.type==='가축전염병').reduce((t,e)=>t+e.prop,0);
+  $('#gpropf').textContent=`재산피해액은 연감 표기 금액(명목, 억 원)이고 물가를 보정하지 않았습니다. 2006년까지는 재산피해가 숫자로 정리돼 있지 않고(사고 일지의 피해액은 피해 규모 원문에 글로만 남아 있음), 재산피해가 적히지 않은 사건은 셈에서 빠집니다. 대책본부 표에 실린 사건 수가 해마다 달라 정부 간 차이에는 수록 범위 변화도 섞여 있습니다.`+(tot>0&&eco>0?` 지금 고른 사건의 재산피해 가운데 ${Math.round(eco/tot*100)}%는 기반 기능 마비(화물 운송 거부 등)와 가축전염병으로, 수출·선적 차질이나 가축 매몰 같은 경제 손실입니다.`:'');
+  $('#gtprop').innerHTML='<thead><tr><th>정부</th><th>자료 기간</th><th>재산피해가 적힌 사건</th><th>그 가운데 사망·실종 없음</th><th>합계(억 원)</th><th>연평균(억 원)</th><th>가장 큰 사건</th></tr></thead><tbody>'+rs.map(r=>`<tr><td>${esc(r.a.name)}</td><td>${esc(yrs1(r))}</td><td>${r.n}</td><td>${r.n0}</td><td>${won(r.p)}</td><td>${r.days>=365?rate1(r.p/r.yrs):'–'}</td><td>${r.top?esc(r.top.name)+' ('+won(r.top.prop)+')':'–'}</td></tr>`).join('')+'</tbody>';
+}
 function renderGraphs(){
   if($('#graphv').hidden)return;
   GT.clear();gNote();
@@ -778,6 +804,7 @@ function renderGraphs(){
   gBars($('#gadmn'),rows,{key:'an',val:r=>r.n,fam:r=>r.f,unit:'건',sub:r=>`${yrs1(r)} · ${fmt(r.n)}건`});
   gBars($('#gadmd'),rows,{key:'ad',val:r=>r.d,fam:r=>r.df,unit:'명',sub:r=>`${yrs1(r)} · ${fmt(r.d)}명`,cap:r=>r.top?`<a class="htop" href="#e-${esc(r.top.id)}">가장 큰 사건: ${esc(r.top.name)} ${fmt(dmOf(r.top))}명</a>`:''});
   $('#gtadm').innerHTML='<thead><tr><th>정부</th><th>나눈 기간</th><th>자료 기간</th><th>사건 수</th><th>연평균</th><th>사망·실종</th><th>연평균</th><th>가장 큰 사건</th></tr></thead><tbody>'+rows.map(r=>`<tr><td>${esc(r.a.name)}</td><td>${esc(term(r.a))}</td><td>${esc(yrs1(r))}</td><td>${r.n}</td><td>${r.days>=365?rate1(r.n/r.yrs):'–'}</td><td>${fmt(r.d)}</td><td>${r.days>=365?rate1(r.d/r.yrs):'–'}</td><td>${r.top?esc(r.top.name)+' ('+fmt(dmOf(r.top))+')':'–'}</td></tr>`).join('')+'</tbody>';
+  gProp();
   gHeat($('#gheat'),rows);
   gLevel($('#glevel'),rows);
   gMonth(F);
