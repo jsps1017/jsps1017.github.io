@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>한국 사회재난 아카이브</title>
-<meta name="claude:search" content="행정안전부 재난연감을 바탕으로 만든 한국 사회재난 사건 아카이브. 사건 하나가 한 행인 ACLED 형식 데이터로 1993~2024년 사회재난의 날짜, 위치 좌표, 인명·재산 피해, 대응 수준을 담고, 지도와 연도별 막대, 사진 카드 목록, 상세 기록으로 탐색한다. 흰 바탕에 검은 글자만 쓴 흑백 화면이고, 화면을 가로지르는 큰 제목 아래 회색 한반도 위에 재난 계열별 색 점이 찍힌 지도가 놓인다. 재난 데이터베이스, 사고 연표, 이벤트 데이터셋, 재난 지도.">
+<title>사회재난 아카이브 1993–2024 | Beyond the Disaster Lab</title>
+<meta name="claude:search" content="Beyond the Disaster Lab이 행정안전부 재난연감을 바탕으로 만든 한국 사회재난 사건 아카이브(사회재난 아카이브). 사건 하나가 한 행인 ACLED 형식 데이터로 1993~2024년 사회재난의 날짜, 위치 좌표, 인명·재산 피해, 대응 수준을 담고, 지도와 연도별 막대, 사진 카드 목록, 상세 기록으로 탐색한다. 흰 바탕에 검은 글자만 쓴 흑백 화면이고, 화면을 가로지르는 큰 제목 아래 회색 한반도 위에 재난 계열별 색 점이 찍힌 지도가 놓인다. 재난 데이터베이스, 사고 연표, 이벤트 데이터셋, 재난 지도.">
 <link rel="stylesheet" href="lib/leaflet.css">
 <style>
 @font-face{font-family:"Pretendard Variable";src:url(vendor/PretendardVariable.woff2) format("woff2-variations"),url(vendor/PretendardVariable.woff2) format("woff2");font-weight:45 920;font-style:normal;font-display:swap}
@@ -40,7 +40,7 @@ pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
 @media(max-width:600px){.top .wrap{gap:0 12px;padding-bottom:2px}.tabs{margin-inline:-8px}.tabs a{padding:8px}}
 </style>
 <header class="top"><div class="wrap">
-  <a class="brand" href="#map">사회재난 아카이브<small>재난연감 1993–2024</small></a>
+  <a class="brand" href="#map">사회재난 아카이브<small>Beyond the Disaster Lab</small></a>
   <nav class="tabs" aria-label="보기">
     <a href="#map" data-v="map">지도</a>
     <a href="#list" data-v="list">재난 목록</a>
@@ -284,8 +284,10 @@ dialog#dlg::backdrop{background:rgb(0 0 0/.6)}
 <style>
 .ft{border-top:1px solid var(--rule);color:var(--mute);font-size:13px}
 .ft .wrap{padding-block:24px 40px;display:flex;flex-wrap:wrap;gap:8px 24px}
+.ft b{color:var(--ink);font-weight:700}
 </style>
 <footer class="ft"><div class="wrap">
+  <span>사회재난 아카이브는 <b>Beyond the Disaster Lab</b>의 프로젝트입니다.</span>
   <span>원천: 행정안전부 『재난연감』 2002·2003·2004·2006·2016~2024년판(1995~2005년 대책본부 표 단독 사건 13건의 인명 피해는 당시 보도로 보완) · 사진 권리는 행정안전부와 각 제공 기관</span>
   <span>행정구역 경계: 통계청 SGIS 기반 vuski/admdongkor (CC BY 4.0)</span>
   <span>지오코딩 일부: © OpenStreetMap contributors (Nominatim)</span>
