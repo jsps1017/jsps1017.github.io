@@ -288,7 +288,7 @@ dialog#dlg::backdrop{background:rgb(0 0 0/.6)}
 </style>
 <footer class="ft"><div class="wrap">
   <span>사회재난 아카이브는 <b>Beyond the Disaster Lab</b>의 프로젝트입니다.</span>
-  <span>원천: 행정안전부 『재난연감』 2002·2003·2004·2006·2016~2024년판(1995~2005년 대책본부 표 단독 사건 13건의 인명 피해는 당시 보도로 보완) · 사진 권리는 행정안전부와 각 제공 기관</span>
+  <span>원천: 행정안전부 『재난연감』 2002·2003·2004·2006·2016~2024년판(1995~2005년 대책본부 표 단독 사건 13건의 인명 피해는 당시 보도로 보완) · 연감 사진의 권리는 행정안전부와 각 제공 기관, 위키미디어 공용 사진은 각 저작자(라이선스는 사진 밑에 표기)</span>
   <span>행정구역 경계: 통계청 SGIS 기반 vuski/admdongkor (CC BY 4.0)</span>
   <span>지오코딩 일부: © OpenStreetMap contributors (Nominatim)</span>
   <span>글꼴: Pretendard (SIL OFL 1.1)</span>
@@ -492,7 +492,7 @@ function openDetail(id){
     ['수록 기준',e.basis],['원천',e.src],['함께 실린 판본',(e.eds||[]).map(x=>x+'년판').join(', ')]
   ].filter(r=>r[1]);
   $('#dbody').innerHTML=`<div class="dh"><div><h2 id="dtitle">${esc(e.name)}</h2><div class="meta">${esc(e.date)} · ${esc([e.a1,e.a2].filter(Boolean).join(' ')||e.addr)} · ${esc(e.type)}</div></div><button class="x" type="button" id="dx" aria-label="닫기">×</button></div>
-   ${ph.length?`<div class="gal"><div class="gtrack" id="gt">${ph.map(p=>`<figure><img src="${esc(p.f)}" alt="${esc(p.cap||e.name)}"><figcaption>${esc(p.cap||'')}${p.credit?' · 사진: '+esc(p.credit):''} · 출처: ${esc(p.src)}</figcaption></figure>`).join('')}</div>${ph.length>1?'<div class="gnav"><button type="button" id="gp" aria-label="이전 사진">‹</button><button type="button" id="gn" aria-label="다음 사진">›</button></div>':''}</div>`:''}
+   ${ph.length?`<div class="gal"><div class="gtrack" id="gt">${ph.map(p=>`<figure><img src="${esc(p.f)}" alt="${esc(p.cap||e.name)}"><figcaption>${esc(p.cap||'')}${p.credit?' · 사진: '+esc(p.credit):''} · 출처: ${esc(p.src)}${p.lic?' · '+(p.lic_url?`<a href="${esc(p.lic_url)}">${esc(p.lic)}</a>`:esc(p.lic)):''}${p.url?` · <a href="${esc(p.url)}">원본</a>`:''}</figcaption></figure>`).join('')}</div>${ph.length>1?'<div class="gnav"><button type="button" id="gp" aria-label="이전 사진">‹</button><button type="button" id="gn" aria-label="다음 사진">›</button></div>':''}</div>`:''}
    <div class="facts num"><div><b>${fmt(e.dead)}</b><span>사망</span></div><div><b>${fmt(e.miss)}</b><span>실종</span></div><div><b>${fmt(e.inj)}</b><span>부상</span></div><div><b>${e.prop!=null?fmt(e.prop):'–'}</b><span>재산피해(억원)</span></div></div>
    <dl class="dl2">${rows.map(r=>`<dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd>`).join('')}</dl>
    <div class="dact">${e.lat!=null?'<button type="button" id="dmap">지도에서 보기</button>':''}<button type="button" id="dcopy">이 사건 기록 복사</button></div>`;
