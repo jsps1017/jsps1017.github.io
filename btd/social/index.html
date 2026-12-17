@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>사회재난 아카이브 1993–2024 | Beyond the Disaster Lab</title>
-<meta name="claude:search" content="Beyond the Disaster Lab이 행정안전부 재난연감을 바탕으로 만든 한국 사회재난 사건 아카이브(사회재난 아카이브). 사건 하나가 한 행인 ACLED 형식 데이터로 1993~2024년 사회재난의 날짜, 위치 좌표, 인명·재산 피해, 대응 수준을 담고, 지도와 연도별 막대, 사진 카드 목록, 상세 기록으로 탐색한다. 흰 바탕에 검은 글자만 쓴 흑백 화면이고, 화면을 가로지르는 큰 제목 아래 회색 한반도 위에 재난 계열별 색 점이 찍힌 지도가 놓인다. 재난 데이터베이스, 사고 연표, 이벤트 데이터셋, 재난 지도.">
+<meta name="claude:search" content="Beyond the Disaster Lab이 행정안전부 재난연감을 바탕으로 만든 한국 사회재난 사건 아카이브(사회재난 아카이브). 사건 하나가 한 행인 ACLED 형식 데이터로 1993~2024년 사회재난의 날짜, 위치 좌표, 인명·재산 피해, 대응 수준을 담고, 지도와 연도별 막대, 사진 카드 목록, 연도별·대통령 정부별 그래프, 상세 기록으로 탐색한다. 흰 바탕에 검은 글자만 쓴 흑백 화면이고, 화면을 가로지르는 큰 제목 아래 회색 한반도 위에 재난 계열별 색 점이 찍힌 지도가 놓인다. 재난 데이터베이스, 사고 연표, 이벤트 데이터셋, 재난 지도.">
 <link rel="stylesheet" href="lib/leaflet.css">
 <style>
 @font-face{font-family:"Pretendard Variable";src:url(vendor/PretendardVariable.woff2) format("woff2-variations"),url(vendor/PretendardVariable.woff2) format("woff2");font-weight:45 920;font-style:normal;font-display:swap}
-:root{color-scheme:light dark;--sans:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;--bg:light-dark(#ffffff,#000000);--ink:light-dark(#000000,#ffffff);--mute:light-dark(#6e6e6e,#8f8f8f);--line:light-dark(#e2e2e2,#2b2b2b);--rule:light-dark(#000000,#ffffff);--soft:light-dark(#f3f3f3,#141414);--sea:light-dark(#ffffff,#000000);--land:light-dark(#ececec,#1c1c1c);--mapline:light-dark(#ffffff,#000000);--f1:light-dark(#f47230,#e76624);--f2:light-dark(#257de0,#338ced);--f3:light-dark(#00b894,#00a888);--f4:light-dark(#3d3d3d,#c2c2c2)}
+:root{color-scheme:light dark;--sans:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;--bg:light-dark(#ffffff,#000000);--ink:light-dark(#000000,#ffffff);--mute:light-dark(#6e6e6e,#8f8f8f);--line:light-dark(#e2e2e2,#2b2b2b);--rule:light-dark(#000000,#ffffff);--soft:light-dark(#f3f3f3,#141414);--sea:light-dark(#ffffff,#000000);--land:light-dark(#ececec,#1c1c1c);--mapline:light-dark(#ffffff,#000000);--f1:light-dark(#f47230,#e76624);--f2:light-dark(#257de0,#338ced);--f3:light-dark(#00b894,#00a888);--f4:light-dark(#3d3d3d,#c2c2c2);--l1:light-dark(#111111,#ffffff);--l2:light-dark(#3f3f3f,#c0c0c0);--l3:light-dark(#6a6a6a,#8a8a8a);--l4:light-dark(#949494,#5c5c5c);--l1t:light-dark(#fff,#000);--l2t:light-dark(#fff,#000);--l3t:light-dark(#fff,#000);--l4t:light-dark(#000,#fff)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
@@ -44,6 +44,7 @@ pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
   <nav class="tabs" aria-label="보기">
     <a href="#map" data-v="map">지도</a>
     <a href="#list" data-v="list">재난 목록</a>
+    <a href="#graph" data-v="graph">그래프</a>
     <a href="#about" data-v="about">자료·방법</a>
   </nav>
 </div></header>
@@ -52,7 +53,7 @@ pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
 .lead{padding:clamp(28px,5vw,64px) 0 0}
 .lead .wrap{container-type:inline-size}
 .lead h1{font-size:min(14.8cqw,192px);font-weight:900;letter-spacing:-.06em;line-height:.9;margin-left:-.05em}
-.lead[data-v=list] h1,.lead[data-v=about] h1{font-size:clamp(40px,6.2vw,84px);letter-spacing:-.055em;line-height:.95;margin-left:-.03em}
+.lead[data-v=list] h1,.lead[data-v=graph] h1,.lead[data-v=about] h1{font-size:clamp(40px,6.2vw,84px);letter-spacing:-.055em;line-height:.95;margin-left:-.03em}
 .lead[data-v=about]{padding-bottom:clamp(20px,3vw,32px);border-bottom:1px solid var(--rule)}
 .figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-top:clamp(28px,4.4vw,56px);border-top:1px solid var(--rule)}
 .figs div{padding:12px 16px 18px;border-left:1px solid var(--line)}
@@ -228,6 +229,112 @@ table.t th{font-weight:700;box-shadow:inset 0 -1px 0 var(--rule)}
 </section>
 
 <style>
+#graphv>.wrap{padding-block:24px 72px}
+.gnote{border:1px solid var(--ink);padding:12px 16px;font-size:14px;line-height:1.65;margin-bottom:8px}
+.gnote p{margin:0;max-width:110ch}.gnote p+p{margin-top:6px}
+.gnote button{border:0;background:none;padding:0;font:inherit;font-weight:700;cursor:pointer;text-decoration:underline;text-underline-offset:4px;color:var(--ink);min-height:28px}
+.gc{padding-top:36px}
+.gc .hd{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:baseline;justify-content:space-between;border-top:1px solid var(--rule);padding-top:14px}
+.gc h2{font-size:22px;letter-spacing:-.03em}
+.gc .gd{color:var(--mute);margin:8px 0 14px;font-size:14px;max-width:90ch}
+.gc .lg{margin-bottom:12px}
+.gf{color:var(--mute);font-size:13px;line-height:1.6;margin:12px 0 0;max-width:110ch}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;align-items:start}
+@media(max-width:900px){.g2{grid-template-columns:minmax(0,1fr)}}
+.gsvg svg{display:block;overflow:visible}
+.gsvg text{fill:var(--mute);font-size:13px;font-family:var(--sans)}
+.gsvg text.an{fill:var(--ink);font-weight:600}
+.gsvg .gb{fill:var(--soft)}
+.gsvg .gbl,.gsvg .ggr{stroke:var(--line);stroke-width:1}
+.gsvg .gax{stroke:var(--ink);stroke-width:1}
+.gsvg .cov{stroke:var(--ink);stroke-width:2}
+.gsvg .hx{stroke:var(--line);stroke-width:1.5}
+.gsvg .f1{fill:var(--f1)}.gsvg .f2{fill:var(--f2)}.gsvg .f3{fill:var(--f3)}.gsvg .f4{fill:var(--f4)}
+.gsvg .hit{fill:transparent}
+.gsvg g.dim{opacity:.22}
+.gsvg g.hov rect{opacity:.72}
+.hb{border-top:1px solid var(--ink)}
+.hr{display:grid;grid-template-columns:118px minmax(0,1fr) 92px;gap:0 14px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+.hr:hover .hbar,.hr:focus-visible .hbar{opacity:.72}
+.hl b{display:block;font-size:15px;line-height:1.3}
+.hl small{display:block;font-size:13px;color:var(--mute);line-height:1.35;white-space:nowrap}
+.hbar{display:flex;gap:2px;height:18px;max-width:100%}
+.hbar s{display:flex;align-items:center;justify-content:center;height:100%;min-width:1px;text-decoration:none;font-size:13px;font-weight:600;line-height:1;overflow:visible;white-space:nowrap}
+.hbar s.f1{background:var(--f1)}.hbar s.f2{background:var(--f2)}.hbar s.f3{background:var(--f3)}.hbar s.f4{background:var(--f4)}
+.hbar.lv{height:22px}
+.l1{background:var(--l1);color:var(--l1t)}.l2{background:var(--l2);color:var(--l2t)}.l3{background:var(--l3);color:var(--l3t)}.l4{background:var(--l4);color:var(--l4t)}
+.lg i.l1,.lg i.l2,.lg i.l3,.lg i.l4{display:block}
+.hna{font-size:13px;color:var(--mute)}
+.htop{display:block;font-size:13px;color:var(--mute);margin-top:5px;text-decoration:none;overflow-wrap:anywhere;line-height:1.4}
+.htop:hover{color:var(--ink);text-decoration:underline}
+.hv{text-align:right;font-size:15px;font-weight:700;white-space:nowrap}
+.hbrk{border-bottom:1.5px dashed var(--mute);font-size:13px;color:var(--mute);padding:12px 0 5px;line-height:1.45}
+table.hm{border-collapse:separate;border-spacing:3px;width:100%;font-size:14px}
+table.hm thead th{font-weight:600;font-size:13px;color:var(--mute);padding:4px 3px 6px;text-align:center;vertical-align:bottom;line-height:1.25;min-width:54px}
+table.hm thead th:first-child{text-align:left;min-width:0}
+table.hm tbody th{text-align:left;font-size:15px;font-weight:700;white-space:nowrap;padding:4px 12px 4px 0;line-height:1.3}
+table.hm tbody th small{display:block;font-weight:400;font-size:13px;color:var(--mute)}
+table.hm td{text-align:center;padding:9px 4px;min-width:44px}
+table.hm td.z{color:var(--mute)}
+table.hm td.tot{font-weight:700;box-shadow:inset 1px 0 0 var(--line)}
+table.hm tr.hbr td{text-align:left;font-size:13px;color:var(--mute);padding:10px 0 4px;border-bottom:1.5px dashed var(--mute)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.tip .tk{display:inline-block;width:12px;height:3px;margin:0 6px 3px 0;vertical-align:middle}
+.tip .tm{color:var(--mute)}
+@media(max-width:600px){.hr{grid-template-columns:78px minmax(0,1fr) 76px;gap:0 10px}.gc h2{font-size:20px}}
+</style>
+<section class="view" id="graphv" hidden>
+  <div class="wrap">
+    <div class="gnote" id="gnote" role="note"></div>
+    <section class="gc" aria-labelledby="gh1">
+      <div class="hd"><h2 id="gh1">연도별 사건 수와 대통령 정부</h2><div class="lg" aria-hidden="true"><span><i style="background:var(--f1)"></i>화재·폭발</span><span><i style="background:var(--f2)"></i>수상·교통</span><span><i style="background:var(--f3)"></i>붕괴·산업·화학</span><span><i style="background:var(--f4)"></i>기타</span></div></div>
+      <p class="gd">막대는 해마다 일어난 사건 수이고, 바탕의 띠는 대통령 정부입니다. 맨 아래 두 줄은 원천 표가 다루는 기간이고, 빗금은 고른 수록 기준에 자료가 없는 기간입니다.</p>
+      <div class="gsvg" id="gyear"></div>
+      <details class="tv"><summary>표로 보기</summary><div class="scroll"><table class="t num" id="gtyear"></table></div></details>
+    </section>
+    <div class="g2">
+      <section class="gc" aria-labelledby="gh2">
+        <div class="hd"><h2 id="gh2">정부별 연평균 사건 수</h2></div>
+        <p class="gd">정부 기간 가운데 고른 기준의 자료가 있는 날수로 나눈 1년 평균입니다. 이름 밑은 자료 기간과 건수입니다.</p>
+        <div class="lg" aria-hidden="true"><span><i style="background:var(--f1)"></i>화재·폭발</span><span><i style="background:var(--f2)"></i>수상·교통</span><span><i style="background:var(--f3)"></i>붕괴·산업·화학</span><span><i style="background:var(--f4)"></i>기타</span></div>
+        <div class="hb" id="gadmn"></div>
+      </section>
+      <section class="gc" aria-labelledby="gh3">
+        <div class="hd"><h2 id="gh3">정부별 사망·실종</h2></div>
+        <p class="gd">감염병·식중독을 뺀 사망·실종의 1년 평균입니다. 큰 사건 하나가 값을 크게 움직이므로 정부마다 가장 큰 사건을 적었습니다.</p>
+        <div class="lg" aria-hidden="true"><span><i style="background:var(--f1)"></i>화재·폭발</span><span><i style="background:var(--f2)"></i>수상·교통</span><span><i style="background:var(--f3)"></i>붕괴·산업·화학</span><span><i style="background:var(--f4)"></i>기타</span></div>
+        <div class="hb" id="gadmd"></div>
+      </section>
+    </div>
+    <p class="gf">정부는 대통령 취임일부터 다음 대통령 취임 전날까지입니다. 탄핵소추로 직무가 정지된 기간과 박근혜 대통령 파면(2017.3.10.) 뒤 권한대행 기간은 그 정부에 넣었고, 윤석열 정부는 2024년 말까지만 자료가 있습니다. 노태우 정부는 1993년 1월 1일~2월 24일(55일)만 들어 있어 연평균을 내지 않습니다.</p>
+    <details class="tv"><summary>표로 보기</summary><div class="scroll"><table class="t num" id="gtadm"></table></div></details>
+    <section class="gc" aria-labelledby="gh4">
+      <div class="hd"><h2 id="gh4">정부별·유형별 사건 수</h2></div>
+      <p class="gd">칸의 숫자는 건수이고, 많을수록 진합니다. 정부마다 자료 기간(이름 밑)이 다르니 견줄 때는 위의 연평균을 함께 보십시오.</p>
+      <div class="scroll" id="gheat"></div>
+    </section>
+    <div class="g2">
+      <section class="gc" aria-labelledby="gh5">
+        <div class="hd"><h2 id="gh5">정부별 대응 수준</h2></div>
+        <p class="gd">대책본부 운영 현황에 실린 사건을 꾸려진 대책본부의 가장 높은 단계로 나눈 비율입니다. 오른쪽은 사건 수입니다.</p>
+        <div class="lg" aria-hidden="true"><span><i class="l1"></i>중앙재난안전대책본부</span><span><i class="l2"></i>중앙사고수습본부·부처 사고대책본부</span><span><i class="l3"></i>시·도 대책본부</span><span><i class="l4"></i>시·군·구 대책본부</span></div>
+        <div class="hb" id="glevel"></div>
+        <p class="gf">1995~2005년 표의 ‘중앙’ 칸은 부처 사고대책본부로 보아 중앙사고수습본부 단계에 넣었습니다. 대책본부 체계는 2004년 「재난 및 안전관리 기본법」 제정으로 바뀌었습니다.</p>
+        <details class="tv"><summary>표로 보기</summary><div class="scroll"><table class="t num" id="gtlevel"></table></div></details>
+      </section>
+      <section class="gc" aria-labelledby="gh6">
+        <div class="hd"><h2 id="gh6">달별 사건 수</h2></div>
+        <p class="gd">사건이 일어난 달별 건수입니다.</p>
+        <div class="lg" aria-hidden="true"><span><i style="background:var(--f1)"></i>화재·폭발</span><span><i style="background:var(--f2)"></i>수상·교통</span><span><i style="background:var(--f3)"></i>붕괴·산업·화학</span><span><i style="background:var(--f4)"></i>기타</span></div>
+        <div class="gsvg" id="gmonth"></div>
+        <p class="gf" id="gmonthf"></p>
+        <details class="tv"><summary>표로 보기</summary><div class="scroll"><table class="t num" id="gtmonth"></table></div></details>
+      </section>
+    </div>
+  </div>
+</section>
+
+<style>
 #aboutv .wrap{padding-block:36px 72px}
 #aboutc{max-width:920px}
 #aboutv h2{font-size:24px;letter-spacing:-.03em;margin:48px 0 12px}
@@ -348,7 +455,7 @@ function render(){
   const typeCounts={};EV.filter(e=>pass(e,true)).forEach(e=>typeCounts[e.type]=(typeCounts[e.type]||0)+1);
   typesEl.querySelectorAll('[data-n]').forEach(s=>s.textContent=typeCounts[s.dataset.n]||0);
   $('#count').textContent=`${F.length.toLocaleString('ko-KR')}건 표시 / 전체 ${EV.length.toLocaleString('ko-KR')}건`;
-  renderFigs();renderSide();renderMap();renderBars();renderList();chipFade();
+  renderFigs();renderSide();renderMap();renderBars();renderList();renderGraphs();chipFade();
 }
 
 /* ---------- key figures ---------- */
@@ -511,6 +618,180 @@ dlg.addEventListener('close',()=>{if(location.hash.startsWith('#e-'))history.rep
 dlg.addEventListener('click',e=>{if(e.target===dlg)closeDetail()});
 document.addEventListener('keydown',e=>{if(!dlg.open)return;const gt=$('#gt');if(!gt)return;if(e.key==='ArrowRight'){$('#gn')?.click()}if(e.key==='ArrowLeft'){$('#gp')?.click()}});
 
+/* ---------- graphs ---------- */
+const GADM=(META.admins||[]).map(a=>({...a,s:Date.parse(a.start),e:Date.parse(a.end)}));
+const GCOV=META.cover||{all:['1993-01-01','2024-12-31'],log:['1993-01-01','2006-12-31'],hq:['1995-06-29','2024-12-31']};
+const DAY=864e5,BRK=Date.UTC(2007,0,1),FK=['f1','f2','f3','f4'];
+const FNM=Object.fromEntries(Object.entries(FAM).map(([k,v])=>[v,k]));
+const LVS=[['중대본','중앙재난안전대책본부','l1'],['중수본','중앙사고수습본부·부처 사고대책본부','l2'],['시·도','시·도 대책본부','l3'],['시·군·구','시·군·구 대책본부','l4']];
+const BRKN='2007년부터는 대책본부 운영 현황만 있습니다. 이 아래 정부와 노무현 정부의 마지막 1년 2개월은 적게 셌을 수 있습니다.';
+const BRKL='2007년부터는 2016~2024년판 표입니다.';
+const isBio=e=>e.type==='감염병·식중독';
+const dmOf=e=>(e.dead||0)+(e.miss||0);
+const evT=e=>Date.parse(e.date.length===10?e.date:e.date.slice(0,4)+'-07-01');
+const admIx=e=>{const t=evT(e);return GADM.findIndex(a=>t>=a.s&&t<=a.e)};
+const dfull=t=>{const d=new Date(t);return `${d.getUTCFullYear()}.${d.getUTCMonth()+1}.${d.getUTCDate()}.`};
+const rate1=v=>v===0?'0':v<10?v.toFixed(1):Math.round(v).toLocaleString('ko-KR');
+const yrs1=r=>r.days>=365?`${r.yrs.toFixed(1)}년`:`${r.days}일`;
+const term=a=>`${dfull(a.s)}~${a.e>Date.UTC(2024,11,31)?'':dfull(a.e)}`;
+const GT=new Map();
+const covKey=()=>(st.bs==='hq'||(st.lv&&st.lv!=='-'))?'hq':(st.bs==='log'||st.lv==='-')?'log':'all';
+function niceStep(m){for(const s of [1,2,5,10,20,25,50,100,200,250,500,1000])if(m/s<=5)return s;return 2000}
+function gWin(){
+  const c=GCOV[covKey()]||GCOV.all;let s=Date.parse(c[0]),e=Date.parse(c[1]);
+  s=Math.max(s,Date.UTC(st.y0,0,1));e=Math.min(e,Date.UTC(st.y1,11,31));
+  if(st.yr!=null){s=Math.max(s,Date.UTC(st.yr,0,1));e=Math.min(e,Date.UTC(st.yr,11,31))}
+  return [s,e];
+}
+function gRows(xs){
+  const [ws,we]=gWin();
+  const rows=GADM.map((a,i)=>{const s=Math.max(a.s,ws),e=Math.min(a.e,we),days=e>=s?Math.round((e-s)/DAY)+1:0;
+    return {a,i,days,yrs:days/365.25,n:0,f:{f1:0,f2:0,f3:0,f4:0},d:0,df:{f1:0,f2:0,f3:0,f4:0},top:null,lv:{},ty:{}}});
+  for(const e of xs){const i=admIx(e);if(i<0)continue;const r=rows[i],k=fcls(e.type);r.n++;r.f[k]++;r.ty[e.type]=(r.ty[e.type]||0)+1;if(e.level)r.lv[e.level]=(r.lv[e.level]||0)+1;
+    if(!isBio(e)){const v=dmOf(e);r.d+=v;r.df[k]+=v;if(v>0&&(!r.top||v>dmOf(r.top)))r.top=e}}
+  return rows.filter(r=>r.days>0||r.n>0);
+}
+function gBrk(rows,always){
+  if(!always&&covKey()!=='all')return -1;
+  const [ws,we]=gWin();if(!(ws<BRK&&we>=BRK))return -1;
+  const j=rows.findIndex(r=>r.a.s>=BRK);return j>0?j:-1;
+}
+const tkey=(f,lab,v)=>`<br><i class="tk" style="background:var(--${f})"></i>${esc(lab)} ${v}`;
+function gNote(){
+  const p=[];
+  if(st.bs==='core')p.push('<b>공통 기준</b>(국내 사고형, 사망·실종 7명 이상)으로 보고 있습니다. 2007년부터는 대책본부 운영 현황에만 기대므로, 이명박 정부 뒤와 노무현 정부 마지막 1년 2개월의 건수는 적게 셌을 수 있습니다(하한값).');
+  else if(covKey()==='hq')p.push('<b>대책본부 운영 현황</b>만 봅니다(1995.6.29.~2024년). 1995~2006년은 2006년판의 참고 표, 2007년부터는 2016~2024년판의 표입니다. 시기마다 대책본부를 꾸리는 관행과 연감에 싣는 범위가 달라 정부 간 차이에는 그 변화가 섞여 있습니다. <button type="button" data-bs="core">공통 기준으로 보기</button>');
+  else if(covKey()==='log')p.push('<b>주요 사고 일지</b>만 봅니다(1993~2006년). 이명박 정부부터는 이 기준의 자료가 없습니다.');
+  else p.push('<b>정부나 연도를 견줄 때는 공통 기준으로 보십시오.</b> 지금은 ‘전체’라 주요 사고 일지(1993~2006년)와 대책본부 운영 현황(1995~2024년)이 섞여 있어, 2007년 무렵 건수가 크게 줄어드는 것은 자료가 바뀐 탓이 큽니다. <button type="button" data-bs="core">공통 기준으로 보기</button>');
+  if(st.yr!=null)p.push(`지금은 지도의 연도 막대에서 고른 ${st.yr}년만 봅니다. <button type="button" data-yr="1">모든 해 보기</button>`);
+  $('#gnote').innerHTML=p.map(x=>`<p>${x}</p>`).join('');
+}
+function gYear(){
+  const box=$('#gyear');const W=Math.max(300,Math.floor(box.getBoundingClientRect().width));const nar=W<640;
+  const ml=nar?30:38,mr=4,mt=24,pH=nar?160:210,xb=24,cvH=50,H=mt+pH+xb+cvH;
+  const y0=st.y0,y1=st.y1,t0=Date.UTC(y0,0,1),t1=Date.UTC(y1+1,0,1),pw=W-ml-mr;
+  const X=t=>ml+(Math.min(Math.max(t,t0),t1)-t0)/(t1-t0)*pw;
+  const keep=st.yr;st.yr=null;const base=EV.filter(e=>pass(e));st.yr=keep;
+  const by={};for(let y=y0;y<=y1;y++)by[y]={f1:0,f2:0,f3:0,f4:0,n:0,ad:{}};
+  base.forEach(e=>{const b=by[e.year];if(!b)return;b[fcls(e.type)]++;b.n++;const i=admIx(e);b.ad[i]=(b.ad[i]||0)+1});
+  const vmax=Math.max(1,...Object.values(by).map(b=>b.n)),step=niceStep(vmax),top=Math.ceil(vmax/step)*step;
+  const Y=v=>mt+pH-v/top*pH;
+  const c=GCOV[covKey()]||GCOV.all,cs=Date.parse(c[0]),ce=Date.parse(c[1])+DAY;
+  let s='';
+  GADM.forEach((a,i)=>{const as=a.s,ae=a.e+DAY;if(ae<=t0||as>=t1)return;const bx0=X(as),bx1=X(ae),w=bx1-bx0;
+    if(i%2)s+=`<rect class="gb" x="${bx0.toFixed(1)}" y="${mt}" width="${w.toFixed(1)}" height="${pH}"/>`;
+    if(as>t0)s+=`<line class="gbl" x1="${bx0.toFixed(1)}" x2="${bx0.toFixed(1)}" y1="${mt-18}" y2="${mt+pH}"/>`;
+    const lab=w>=a.name.length*14+6?a.name:(w>=20?a.name[0]:'');
+    if(lab)s+=`<text class="an" x="${((bx0+bx1)/2).toFixed(1)}" y="${mt-7}" text-anchor="middle">${esc(lab)}</text>`});
+  if(cs>t0)s+=`<rect fill="url(#ghx)" x="${ml}" y="${mt}" width="${(X(cs)-ml).toFixed(1)}" height="${pH}"/>`;
+  if(ce<t1)s+=`<rect fill="url(#ghx)" x="${X(ce).toFixed(1)}" y="${mt}" width="${(W-mr-X(ce)).toFixed(1)}" height="${pH}"/>`;
+  for(let v=step;v<=top;v+=step){const y=Y(v);s+=`<line class="ggr" x1="${ml}" x2="${W-mr}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}"/><text x="${ml-6}" y="${(y+4).toFixed(1)}" text-anchor="end">${v}</text>`}
+  s+=`<text x="${ml-6}" y="${mt+pH+4}" text-anchor="end">0</text>`;
+  const slot=pw/(y1-y0+1);
+  for(let y=y0;y<=y1;y++){const b=by[y],x0=X(Date.UTC(y,0,1)),x1=X(Date.UTC(y+1,0,1)),sl=x1-x0,g=Math.max(1,Math.min(4,sl*.25)),bw=Math.min(24,sl-g),bx=x0+(sl-bw)/2;
+    let acc=0,seg='';
+    FK.forEach((f,fi)=>{const v=b[f];if(!v)return;const ya=Y(acc),yb=Y(acc+v);acc+=v;let yy=yb,hh=ya-yb;if(FK.slice(fi+1).some(q=>b[q])&&hh>3){yy+=2;hh-=2}
+      seg+=`<rect class="${f}" x="${bx.toFixed(1)}" y="${yy.toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(hh,1).toFixed(1)}"/>`});
+    s+=`<g class="${st.yr!=null&&st.yr!==y?'dim':''}" data-y="${y}">${seg}</g>`;
+    const ads=Object.entries(b.ad).filter(([i])=>+i>=0).map(([i,n])=>`${GADM[i].name} 정부 ${n}건`).join(' · ');
+    const k='gy:'+y;GT.set(k,`<b>${b.n}건</b> · ${y}년`+FK.filter(f=>b[f]).map(f=>tkey(f,FNM[f],b[f])).join('')+(ads?`<br><span class="tm">${esc(ads)}</span>`:''));
+    s+=`<rect class="hit" data-k="${k}" data-y="${y}" x="${x0.toFixed(1)}" y="${mt}" width="${sl.toFixed(1)}" height="${pH}"/>`}
+  s+=`<line class="gax" x1="${ml}" x2="${W-mr}" y1="${mt+pH}" y2="${mt+pH}"/>`;
+  const ev=[1,2,5,10].find(k=>slot*k>=46)||10;
+  for(let y=y0;y<=y1;y++){if(y%ev!==0&&!(ev>1&&y===y0&&(y1-y0)<ev))continue;const xc=(X(Date.UTC(y,0,1))+X(Date.UTC(y+1,0,1)))/2;s+=`<text x="${xc.toFixed(1)}" y="${mt+pH+17}" text-anchor="middle">${y}</text>`}
+  [['log','주요 사고 일지'],['hq','대책본부 운영 현황']].forEach(([k,lab],ri)=>{const cv=GCOV[k];const a=Math.max(Date.parse(cv[0]),t0),b=Math.min(Date.parse(cv[1])+DAY,t1);if(b<=a)return;
+    const yy=mt+pH+xb+16+ri*22,xa=X(a),xz=X(b),txt=`${lab} ${cv[0].slice(0,4)}~${cv[1].slice(0,4)}`,end=xa>W*.55;
+    s+=`<line class="cov" x1="${xa.toFixed(1)}" x2="${xz.toFixed(1)}" y1="${yy+5}" y2="${yy+5}"/><text x="${(end?xz:xa).toFixed(1)}" y="${yy}" text-anchor="${end?'end':'start'}">${esc(txt)}</text>`});
+  const peak=Object.entries(by).sort((p,q)=>q[1].n-p[1].n)[0];
+  box.innerHTML=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${y0}~${y1}년 연도별 사건 수. 가장 많은 해는 ${peak[0]}년 ${peak[1].n}건. 값은 표로 보기에 있습니다."><defs><pattern id="ghx" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line class="hx" x1="0" y1="0" x2="0" y2="7"/></pattern></defs>${s}</svg>`;
+  $('#gtyear').innerHTML=`<thead><tr><th>연도</th>${FK.map(f=>`<th>${esc(FNM[f])}</th>`).join('')}<th>합계</th><th>정부</th></tr></thead><tbody>`+Object.entries(by).map(([y,b])=>`<tr><td>${y}</td>${FK.map(f=>`<td>${b[f]}</td>`).join('')}<td><b>${b.n}</b></td><td>${esc(Object.entries(b.ad).filter(([i])=>+i>=0).map(([i,n])=>GADM[i].name+' '+n).join(', '))}</td></tr>`).join('')+'</tbody>';
+}
+function gBars(el,rows,o){
+  const ok=r=>r.days>=365;
+  const max=Math.max(1e-9,...rows.filter(ok).map(r=>o.val(r)/r.yrs));
+  const bi=gBrk(rows);let h='';
+  rows.forEach((r,j)=>{
+    if(j===bi)h+=`<div class="hbrk" role="separator">${esc(BRKN)}</div>`;
+    const k=`${o.key}:${r.i}`,v=o.val(r),fam=o.fam(r);let bar,end;
+    if(!ok(r)){bar=`<span class="hna">자료 기간 ${r.days}일 — 연평균을 내지 않음</span>`;end='–'}
+    else{const rt=v/r.yrs;bar=`<div class="hbar" style="width:${(rt/max*100).toFixed(3)}%">${FK.filter(f=>fam[f]>0).map(f=>`<s class="${f}" style="flex:${fam[f]}"></s>`).join('')}</div>`;end=`연 ${rate1(rt)}${o.unit}`}
+    GT.set(k,`<b>${ok(r)?'연 '+rate1(v/r.yrs)+o.unit:fmt(v)+o.unit}</b> · ${esc(r.a.name)} 정부<br><span class="tm">${esc(term(r.a))}${r.a.note?' ('+esc(r.a.note)+')':''}<br>자료 ${esc(yrs1(r))} · ${fmt(v)}${o.unit}</span>`+FK.filter(f=>fam[f]).map(f=>tkey(f,FNM[f],fmt(fam[f])+o.unit)).join(''));
+    h+=`<div class="hr" data-k="${k}" tabindex="0"><div class="hl"><b>${esc(r.a.name)}</b><small class="num">${esc(o.sub(r))}</small></div><div class="ht">${bar}${o.cap?o.cap(r):''}</div><div class="hv num">${end}</div></div>`;
+  });
+  el.innerHTML=rows.length?h:'<p class="empty">조건에 맞는 사건이 없습니다.</p>';
+}
+function gHeat(el,rows){
+  const ty=TYPES.map(t=>t.name).filter(t=>rows.some(r=>r.ty[t]));
+  if(!rows.length||!ty.length){el.innerHTML='<p class="empty">조건에 맞는 사건이 없습니다.</p>';return}
+  const max=Math.max(1,...rows.flatMap(r=>ty.map(t=>r.ty[t]||0)));const bi=gBrk(rows);
+  let h=`<table class="hm num"><caption class="sr">정부별·유형별 사건 수</caption><thead><tr><th scope="col">정부</th>${ty.map(t=>`<th scope="col">${esc(t)}</th>`).join('')}<th scope="col">합계</th></tr></thead><tbody>`;
+  rows.forEach((r,j)=>{
+    if(j===bi)h+=`<tr class="hbr"><td colspan="${ty.length+2}">2007년부터는 대책본부 운영 현황만</td></tr>`;
+    h+=`<tr><th scope="row">${esc(r.a.name)}<small>${esc(yrs1(r))}</small></th>`+ty.map((t,ti)=>{const v=r.ty[t]||0;if(!v)return '<td class="z">0</td>';const pc=8+72*v/max,k=`hm:${r.i}:${ti}`;
+      GT.set(k,`<b>${v}건</b> · ${esc(r.a.name)} 정부<br><span class="tm">${esc(t)}${r.days>=365?' · 연 '+rate1(v/r.yrs)+'건':''}</span>`);
+      return `<td data-k="${k}" style="background:color-mix(in srgb,var(--ink) ${pc.toFixed(1)}%,var(--bg));color:light-dark(${pc>54.1?'#fff':'#000'},${pc>=45.9?'#000':'#fff'})">${v}</td>`}).join('')+`<td class="tot">${r.n}</td></tr>`;
+  });
+  el.innerHTML=h+'</tbody></table>';
+}
+function gLevel(el,rows){
+  const hs=Date.parse(GCOV.hq[0]),rs=rows.filter(r=>r.a.e>=hs||Object.keys(r.lv).length);
+  const trk=el.getBoundingClientRect().width-(matchMedia('(max-width:600px)').matches?174:238);
+  const bi=gBrk(rs,true);let h='',tb='';
+  rs.forEach((r,j)=>{
+    if(j===bi)h+=`<div class="hbrk" role="separator">${esc(BRKL)}</div>`;
+    const tot=LVS.reduce((t,[k])=>t+(r.lv[k]||0),0),k='lv:'+r.i;
+    const bar=tot?`<div class="hbar lv">${LVS.map(([q,,c])=>{const v=r.lv[q]||0;if(!v)return '';const px=v/tot*trk;return `<s class="${c}" style="flex:${v}">${px>=38?Math.round(v/tot*100)+'%':''}</s>`}).join('')}</div>`:'<span class="hna">대책본부 기록이 있는 사건 없음</span>';
+    GT.set(k,`<b>${tot}건</b> · ${esc(r.a.name)} 정부`+LVS.filter(([q])=>r.lv[q]).map(([q,lab,c])=>`<br><i class="tk ${c}"></i>${esc(lab)} ${r.lv[q]}건 (${Math.round(r.lv[q]/tot*100)}%)`).join(''));
+    h+=`<div class="hr" data-k="${k}" tabindex="0"><div class="hl"><b>${esc(r.a.name)}</b><small class="num">${esc(yrs1(r))}</small></div><div class="ht">${bar}</div><div class="hv num">${tot}건</div></div>`;
+    tb+=`<tr><td>${esc(r.a.name)}</td>${LVS.map(([q])=>`<td>${r.lv[q]||0}</td>`).join('')}<td><b>${tot}</b></td></tr>`;
+  });
+  el.innerHTML=rs.length?h:'<p class="empty">조건에 맞는 사건이 없습니다.</p>';
+  $('#gtlevel').innerHTML=`<thead><tr><th>정부</th>${LVS.map(([,lab])=>`<th>${esc(lab)}</th>`).join('')}<th>합계</th></tr></thead><tbody>${tb}</tbody>`;
+}
+function gMonth(xs){
+  const m=Array.from({length:12},()=>({f1:0,f2:0,f3:0,f4:0,n:0}));let sk=0;
+  xs.forEach(e=>{if(e.type==='감염병·식중독'||e.type==='가축전염병'||e.date.length!==10){sk++;return}const v=m[+e.date.slice(5,7)-1];v[fcls(e.type)]++;v.n++});
+  const box=$('#gmonth');const W=Math.max(280,Math.floor(box.getBoundingClientRect().width));
+  const ml=30,mr=4,mt=10,pH=160,xb=24,H=mt+pH+xb,pw=W-ml-mr,sl=pw/12;
+  const vmax=Math.max(1,...m.map(v=>v.n)),step=niceStep(vmax),top=Math.ceil(vmax/step)*step,Y=v=>mt+pH-v/top*pH;
+  let s='';
+  for(let v=step;v<=top;v+=step){const y=Y(v);s+=`<line class="ggr" x1="${ml}" x2="${W-mr}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}"/><text x="${ml-6}" y="${(y+4).toFixed(1)}" text-anchor="end">${v}</text>`}
+  s+=`<text x="${ml-6}" y="${mt+pH+4}" text-anchor="end">0</text>`;
+  m.forEach((b,i)=>{const x0=ml+i*sl,bw=Math.min(24,sl*.62),bx=x0+(sl-bw)/2;let acc=0,seg='';
+    FK.forEach((f,fi)=>{const v=b[f];if(!v)return;const ya=Y(acc),yb=Y(acc+v);acc+=v;let yy=yb,hh=ya-yb;if(FK.slice(fi+1).some(q=>b[q])&&hh>3){yy+=2;hh-=2}
+      seg+=`<rect class="${f}" x="${bx.toFixed(1)}" y="${yy.toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(hh,1).toFixed(1)}"/>`});
+    const k='gm:'+i;GT.set(k,`<b>${b.n}건</b> · ${i+1}월`+FK.filter(f=>b[f]).map(f=>tkey(f,FNM[f],b[f])).join(''));
+    s+=`<g data-y="m${i}">${seg}</g><rect class="hit" data-k="${k}" data-y="m${i}" x="${x0.toFixed(1)}" y="${mt}" width="${sl.toFixed(1)}" height="${pH}"/><text x="${(x0+sl/2).toFixed(1)}" y="${mt+pH+17}" text-anchor="middle">${sl>=30?(i+1)+'월':i+1}</text>`});
+  s+=`<line class="gax" x1="${ml}" x2="${W-mr}" y1="${mt+pH}" y2="${mt+pH}"/>`;
+  const pk=m.map((v,i)=>[i,v.n]).sort((p,q)=>q[1]-p[1])[0];
+  box.innerHTML=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="달별 사건 수. 가장 많은 달은 ${pk[0]+1}월 ${pk[1]}건. 값은 표로 보기에 있습니다.">${s}</svg>`;
+  $('#gmonthf').textContent=sk?`감염병·식중독과 가축전염병(연 단위 행이 많음), 날짜가 연도만 있는 사건 ${sk}건은 뺐습니다.`:'';
+  $('#gtmonth').innerHTML=`<thead><tr><th>달</th>${FK.map(f=>`<th>${esc(FNM[f])}</th>`).join('')}<th>합계</th></tr></thead><tbody>`+m.map((b,i)=>`<tr><td>${i+1}월</td>${FK.map(f=>`<td>${b[f]}</td>`).join('')}<td><b>${b.n}</b></td></tr>`).join('')+'</tbody>';
+}
+function renderGraphs(){
+  if($('#graphv').hidden)return;
+  GT.clear();gNote();
+  const rows=gRows(F);
+  gYear();
+  gBars($('#gadmn'),rows,{key:'an',val:r=>r.n,fam:r=>r.f,unit:'건',sub:r=>`${yrs1(r)} · ${fmt(r.n)}건`});
+  gBars($('#gadmd'),rows,{key:'ad',val:r=>r.d,fam:r=>r.df,unit:'명',sub:r=>`${yrs1(r)} · ${fmt(r.d)}명`,cap:r=>r.top?`<a class="htop" href="#e-${esc(r.top.id)}">가장 큰 사건: ${esc(r.top.name)} ${fmt(dmOf(r.top))}명</a>`:''});
+  $('#gtadm').innerHTML='<thead><tr><th>정부</th><th>나눈 기간</th><th>자료 기간</th><th>사건 수</th><th>연평균</th><th>사망·실종</th><th>연평균</th><th>가장 큰 사건</th></tr></thead><tbody>'+rows.map(r=>`<tr><td>${esc(r.a.name)}</td><td>${esc(term(r.a))}</td><td>${esc(yrs1(r))}</td><td>${r.n}</td><td>${r.days>=365?rate1(r.n/r.yrs):'–'}</td><td>${fmt(r.d)}</td><td>${r.days>=365?rate1(r.d/r.yrs):'–'}</td><td>${r.top?esc(r.top.name)+' ('+fmt(dmOf(r.top))+')':'–'}</td></tr>`).join('')+'</tbody>';
+  gHeat($('#gheat'),rows);
+  gLevel($('#glevel'),rows);
+  gMonth(F);
+}
+{
+  const gv=$('#graphv');let hg=null;
+  const place=(x,y)=>{tip.style.display='block';tip.style.left=Math.max(8,Math.min(innerWidth-tip.offsetWidth-8,x+12))+'px';tip.style.top=Math.max(8,y-10-tip.offsetHeight)+'px'};
+  const hov=t=>{if(hg){hg.classList.remove('hov');hg=null}if(t&&t.dataset.y){hg=t.parentNode.querySelector(`g[data-y="${t.dataset.y}"]`);if(hg)hg.classList.add('hov')}};
+  gv.addEventListener('pointermove',e=>{const t=e.target.closest('[data-k]');if(!t||!GT.has(t.dataset.k)){tip.style.display='none';hov(null);return}tip.innerHTML=GT.get(t.dataset.k);place(e.clientX,e.clientY);hov(t)});
+  gv.addEventListener('pointerleave',()=>{tip.style.display='none';hov(null)});
+  gv.addEventListener('focusin',e=>{const t=e.target.closest('[data-k]');if(!t||!GT.has(t.dataset.k))return;tip.innerHTML=GT.get(t.dataset.k);const b=t.getBoundingClientRect();place(b.left+Math.min(b.width/2,160),b.top)});
+  gv.addEventListener('focusout',()=>{tip.style.display='none'});
+  $('#gnote').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.bs){st.bs=b.dataset.bs;$('#bs').value=st.bs;st.yr=null}if(b.dataset.yr)st.yr=null;st.shown=24;render()});
+  let rt=0;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(!gv.hidden)renderGraphs()},150)});
+}
+
 /* ---------- about ---------- */
 function renderAbout(){
   const m=META;
@@ -521,18 +802,19 @@ function renderAbout(){
 
 /* ---------- routing ---------- */
 function show(v){
-  for(const [k,id] of [['map','#mapv'],['list','#listv'],['about','#aboutv']])$(id).hidden=(k!==v);
-  $('#lead').dataset.v=v;$('#headline').textContent={map:'사회재난 아카이브',list:'재난 목록',about:'자료·방법'}[v];$('#figs').hidden=(v==='about');$('#filters').hidden=(v==='about');
+  for(const [k,id] of [['map','#mapv'],['list','#listv'],['graph','#graphv'],['about','#aboutv']])$(id).hidden=(k!==v);
+  $('#lead').dataset.v=v;$('#headline').textContent={map:'사회재난 아카이브',list:'재난 목록',graph:'그래프',about:'자료·방법'}[v];$('#figs').hidden=(v==='about');$('#filters').hidden=(v==='about');
   document.querySelectorAll('nav.tabs a').forEach(a=>a.setAttribute('aria-current',a.dataset.v===v?'page':'false'));
   if(v==='map'){initMap();setTimeout(()=>{map.invalidateSize();renderMap();if(pendingFly){map.flyTo([pendingFly.lat,pendingFly.lon],Math.max(map.getZoom(),10));pendingFly=null}},30)}
   if(v==='list')renderList();
+  if(v==='graph')renderGraphs();
   if(v==='about')renderAbout();
 }
 function route(){
   const h=location.hash.slice(1)||'map';
   if(h.startsWith('e-')){if(!$('#'+lastView+'v')||$('#'+lastView+'v').hidden)show(lastView);if(!openDetail(h.slice(2)))location.hash='#'+lastView;return}
   if(dlg.open)dlg.close();
-  const v=['map','list','about'].includes(h)?h:'map';lastView=v;if(curView!==v){curView=v;show(v);window.scrollTo(0,0)}else show(v);
+  const v=['map','list','graph','about'].includes(h)?h:'map';lastView=v;if(curView!==v){curView=v;show(v);window.scrollTo(0,0)}else show(v);
 }
 window.addEventListener('hashchange',route);
 render();route();
