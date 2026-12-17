@@ -302,12 +302,12 @@ table.hm tr.hbr td{text-align:left;font-size:13px;color:var(--mute);padding:10px
       </section>
       <section class="gc" aria-labelledby="gh3">
         <div class="hd"><h2 id="gh3">정부별 사망·실종</h2></div>
-        <p class="gd">공통 기준 사건의 사망·실종 합계를 정부 기간으로 나눈 1년 평균입니다. 큰 사건 하나가 값을 크게 움직이므로 정부마다 가장 큰 사건을 적었습니다.</p>
+        <p class="gd">감염병을 뺀 공통 기준 사건의 사망·실종 합계를 정부 기간으로 나눈 1년 평균입니다. 큰 사건 하나가 값을 크게 움직이므로 정부마다 가장 큰 사건을 적었습니다.</p>
         <div class="lg" aria-hidden="true"><span><i style="background:var(--f1)"></i>화재·폭발</span><span><i style="background:var(--f2)"></i>수상·교통</span><span><i style="background:var(--f3)"></i>붕괴·산업·화학</span><span><i style="background:var(--f4)"></i>기타</span></div>
         <div class="hb" id="gadmd"></div>
       </section>
     </div>
-    <p class="gf">정부는 대통령 취임일부터 다음 대통령 취임 전날까지입니다. 탄핵소추로 직무가 정지된 기간과 박근혜 대통령 파면(2017.3.10.) 뒤 권한대행 기간은 그 정부에 넣었고, 윤석열 정부는 2024년 말까지만 자료가 있습니다. 노태우 정부는 1993년 1월 1일~2월 24일(55일)만 들어 있어 연평균을 내지 않습니다. 공통 기준은 해양·수상 사고를 빼므로 서해훼리호(1993)·세월호(2014) 같은 해양 사고는 들어 있지 않습니다.</p>
+    <p class="gf">정부는 대통령 취임일부터 다음 대통령 취임 전날까지입니다. 탄핵소추로 직무가 정지된 기간과 박근혜 대통령 파면(2017.3.10.) 뒤 권한대행 기간은 그 정부에 넣었고, 윤석열 정부는 2024년 말까지만 자료가 있습니다. 노태우 정부는 1993년 1월 1일~2월 24일(55일)만 들어 있어 연평균을 내지 않습니다. 감염병은 연 단위 행이라 행의 시작일로 정부를 나누며, 코로나19 2022년 행은 문재인 정부에 들어갑니다.</p>
     <details class="tv"><summary>표로 보기</summary><div class="scroll"><table class="t num" id="gtadm"></table></div></details>
     <section class="gc" aria-labelledby="gh4">
       <div class="hd"><h2 id="gh4">정부별·유형별 사건 수</h2></div>
@@ -471,7 +471,7 @@ function renderFigs(){
   const bd=F.filter(bio).reduce((s,e)=>s+(e.dead||0),0);
   const mapped=F.filter(e=>e.lat!=null).length;
   let tiles=[[fmt(F.length),'수록 사건'],[fmt(dm),'사망·실종 (감염병 제외)'],[fmt(inj),'부상 (감염병 제외)'],[fmt(bd),'감염병 사망']];
-  if(VIEW==='graph'){const [ws,we]=gWin();const yr=we>=ws?(Math.round((we-ws)/864e5)+1)/365.25:0;tiles=[[fmt(F.length),'공통 기준 사건'],[fmt(dm),'사망·실종'],[fmt(inj),'부상'],[yr>=1?(F.length/yr).toFixed(1):'–','1년 평균 사건 수']]}
+  if(VIEW==='graph'){const [ws,we]=gWin();const yr=we>=ws?(Math.round((we-ws)/864e5)+1)/365.25:0;tiles=[[fmt(F.length),'공통 기준 사건'],[fmt(dm),'사망·실종 (감염병 제외)'],[fmt(bd),'감염병 사망'],[yr>=1?(F.length/yr).toFixed(1):'–','1년 평균 사건 수']]}
   $('#figs').innerHTML=tiles.map(([v,l])=>`<div><b class="num">${v}</b><span>${l}</span></div>`).join('');
   const off=F.length-mapped;
   $('#offmap').innerHTML=off?`지도에 찍히지 않은 사건 ${fmt(off)}건(전국·다지역 발생, 해외 발생, 위치 미상)은 <button type="button" id="goList">재난 목록</button>에서 볼 수 있습니다.`:'';
@@ -535,7 +535,7 @@ function renderBars(){
   const row=k=>{const runs=[];span.forEach(y=>{const on=EV.some(e=>e.year===y&&inL(e,k));const l=runs[runs.length-1];if(l&&l.on===on)l.n++;else runs.push({on,n:1})});return runs.map(r=>`<span style="grid-column:span ${r.n}" title="${r.on?esc(ERA[k]):''}">${r.on?esc(ERA[k]):''}</span>`).join('')};
   $('#eras').innerHTML=row('log');$('#eras2').innerHTML=row('hq');
   const both=span.filter(y=>EV.some(e=>e.year===y&&e.inlog)&&EV.some(e=>e.year===y&&e.inhq));
-  $('#tlp').textContent='막대를 누르면 그해 사건만 봅니다.'+(span.some(y=>!has.has(y))?' 빗금은 원천 판본이 없어 비어 있는 연도입니다.':'')+(st.bs==='core'?` 공통 기준은 국내 사고형 사회재난(해양·수상 사고, 감염병, 가축전염병, 기반 기능 마비 제외) 가운데 사망·실종 7명 이상인 사건으로, 연도를 견줄 때 쓰는 기준입니다. 1995~2005년 대책본부 표 단독 사건의 인명 피해는 2004년판과 당시 보도로 채웠고, 끝내 찾지 못한 ${EV.filter(e=>e.core===null).length}건은 빠져 있습니다. 2007년 뒤는 대책본부 표에만 기대므로 적게 셀 수 있습니다.`:st.bs==='hq'?' 1995~2006년은 2006년판의 참고 표, 2007~2024년은 2016~2024년판의 표에 실린 사건입니다.':st.bs==='log'?'':' 두 기준은 수록 범위가 달라 막대 높이를 그대로 비교할 수 없습니다.'+(both.length?` ${both[0]}~${both[both.length-1]}년은 두 기준의 사건이 함께 들어 있고, 두 표에 다 실린 사건은 한 번만 셉니다.`:''));
+  $('#tlp').textContent='막대를 누르면 그해 사건만 봅니다.'+(span.some(y=>!has.has(y))?' 빗금은 원천 판본이 없어 비어 있는 연도입니다.':'')+(st.bs==='core'?` 공통 기준은 유형과 관계없이 사망·실종이 7명 이상인 사건으로(해양·수상 사고, 감염병의 연 단위 행, 해외 발생 포함), 연도를 견줄 때 쓰는 기준입니다. 1995~2005년 대책본부 표 단독 사건의 인명 피해는 2004년판과 당시 보도로 채웠고, 끝내 찾지 못한 ${EV.filter(e=>e.core===null).length}건은 빠져 있습니다. 2007년 뒤는 대책본부 표에만 기대므로 적게 셀 수 있습니다.`:st.bs==='hq'?' 1995~2006년은 2006년판의 참고 표, 2007~2024년은 2016~2024년판의 표에 실린 사건입니다.':st.bs==='log'?'':' 두 기준은 수록 범위가 달라 막대 높이를 그대로 비교할 수 없습니다.'+(both.length?` ${both[0]}~${both[both.length-1]}년은 두 기준의 사건이 함께 들어 있고, 두 표에 다 실린 사건은 한 번만 셉니다.`:''));
 }
 $('#bars').addEventListener('click',e=>{const b=e.target.closest('.bar');if(!b)return;const y=+b.dataset.y;st.yr=(st.yr===y)?null:y;st.shown=24;render()});
 const tip=$('#tip');
@@ -598,7 +598,7 @@ function openDetail(id){
     ['좌표 산출',[e.gmethod,e.gnote].filter(Boolean).join(' — ')],
     ['피해 규모',e.scale],['재산피해',e.prop!=null?fmt(e.prop)+' 억원':''],
     ['대책본부 설치',hq.map(x=>x[0]+(x[1]&&x[1]!=='○'?` (${x[1]})`:'')).join(', ')],
-    ['공통 기준',e.core===1?'해당(국내 사고형, 사망·실종 7명 이상)':e.core===0?'해당 없음':'판단 불가(인명 피해 기록 없음)'],
+    ['공통 기준',e.core===1?'해당(사망·실종 7명 이상)':e.core===0?'해당 없음':'판단 불가(인명 피해 기록 없음)'],
     ['인명 피해 출처',e.cas_src==='press'?'당시 보도·기록 자료(재난연감에 없음 — 비고와 원천 참조)':(e.cas_src===''&&e.core===null?'재난연감과 당시 보도에서 찾지 못함':'')],
     ['재난관리 주관기관',e.agency],['비고',e.remark],
     ['수록 기준',e.basis],['원천',e.src],['함께 실린 판본',(e.eds||[]).map(x=>x+'년판').join(', ')]
@@ -663,8 +663,8 @@ function gBrk(rows,always){
 }
 const tkey=(f,lab,v)=>`<br><i class="tk" style="background:var(--${f})"></i>${esc(lab)} ${v}`;
 function gNote(){
-  const p=['<b>그래프는 공통 기준 사건만으로 그립니다.</b> 국내 사고형 사회재난 가운데 사망·실종이 7명 이상인 사건이고, 해양·수상 사고, 감염병·식중독, 가축전염병, 기반 기능 마비는 뺍니다. 두 원천 표는 수록 범위가 달라, 섞어 세면 정부별 평균과 비율을 견줄 수 없기 때문입니다.',
-   '2007년부터는 대책본부 운영 현황에만 기대므로, 이명박 정부 뒤와 노무현 정부 마지막 1년 2개월은 적게 셌을 수 있습니다(하한값). 기간·대응 수준·유형·검색 필터는 그대로 걸리고, 지도와 목록으로 돌아가면 고른 수록 기준이 다시 걸립니다.'];
+  const p=['<b>그래프는 공통 기준 사건만으로 그립니다.</b> 유형과 관계없이 사망·실종이 7명 이상인 사건으로, 해양·수상 사고와 해외에서 일어난 사건, 감염병의 연 단위 행도 들어 있습니다. 두 원천 표는 수록 범위가 달라, 섞어 세면 정부별 평균과 비율을 견줄 수 없기 때문입니다.',
+   '2007년부터는 대책본부 운영 현황에만 기대므로, 이명박 정부 뒤와 노무현 정부 마지막 1년 2개월은 적게 셌을 수 있습니다(하한값). 감염병은 사망자 수가 너무 커서 사망·실종 그림에서는 빼고 위쪽 숫자에 따로 적었습니다. 기간·대응 수준·유형·검색 필터는 그대로 걸리고, 지도와 목록으로 돌아가면 고른 수록 기준이 다시 걸립니다.'];
   if(st.yr!=null)p.push(`지금은 지도의 연도 막대에서 고른 ${st.yr}년만 봅니다. <button type="button" data-yr="1">모든 해 보기</button>`);
   $('#gnote').innerHTML=p.map(x=>`<p>${x}</p>`).join('');
 }
@@ -767,7 +767,7 @@ function gMonth(xs){
   s+=`<line class="gax" x1="${ml}" x2="${W-mr}" y1="${mt+pH}" y2="${mt+pH}"/>`;
   const pk=m.map((v,i)=>[i,v.n]).sort((p,q)=>q[1]-p[1])[0];
   box.innerHTML=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="달별 사건 수. 가장 많은 달은 ${pk[0]+1}월 ${pk[1]}건. 값은 표로 보기에 있습니다.">${s}</svg>`;
-  $('#gmonthf').textContent=sk?`날짜가 연도만 알려진 사건 ${sk}건은 뺐습니다.`:'';
+  $('#gmonthf').textContent=sk?`연 단위 행인 감염병·가축전염병과 날짜가 연도만 알려진 사건 ${sk}건은 뺐습니다.`:'';
   $('#gtmonth').innerHTML=`<thead><tr><th>달</th>${FK.map(f=>`<th>${esc(FNM[f])}</th>`).join('')}<th>합계</th></tr></thead><tbody>`+m.map((b,i)=>`<tr><td>${i+1}월</td>${FK.map(f=>`<td>${b[f]}</td>`).join('')}<td><b>${b.n}</b></td></tr>`).join('')+'</tbody>';
 }
 function renderGraphs(){
